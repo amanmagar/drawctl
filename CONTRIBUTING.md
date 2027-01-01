@@ -13,6 +13,9 @@ Thank you for contributing to **`drawctl`**! This guide covers local setup, arch
 git clone https://github.com/amanmagar/drawctl.git
 cd drawctl
 
+# Enable the local pre-push guard blocking direct pushes to main
+git config core.hooksPath .githooks
+
 # Build static binary
 CGO_ENABLED=0 go build -o drawctl ./cmd/drawctl
 
@@ -52,7 +55,7 @@ go test -race -shuffle=on -count=1 ./...
 
 ## Development Workflow
 
-All changes after `v0.1.0` follow an issue-first pull request process:
+All changes after `v0.1.0` follow an issue-first pull request process (also enforced for AI agents via [`AGENTS.md`](AGENTS.md) and locally via `.githooks/pre-push`):
 
 1. Open or claim an issue describing the change.
 2. Branch from `main` using `<type>/<issue>-<slug>` (e.g., `feat/7-azapi-icons` or `fix/11-ci-lint`).
