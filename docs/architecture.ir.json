@@ -1,0 +1,561 @@
+{
+  "schema": "drawctl/ir/v1",
+  "metadata": {
+    "title": "drawctl Architecture",
+    "repo": "github.com/amanmagar/drawctl"
+  },
+  "views": [
+    {
+      "type": "context",
+      "title": "System Context",
+      "nodes": [
+        {
+          "id": "dev_architect",
+          "label": "Engineer / Architect",
+          "sublabel": "CLI, Draw.io Desktop & PRs",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "ai_agent",
+          "label": "AI Coding Agent",
+          "sublabel": "SKILL.md (Zero Extra API Key)",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "drawctl_boundary",
+          "label": "drawctl Static Binary (CGO_ENABLED=0)",
+          "role": "boundary",
+          "plane": "control",
+          "provenance": ["cmd/drawctl/main.go", "internal/cli"]
+        },
+        {
+          "id": "drawctl_cli",
+          "label": "drawctl CLI & Core Engine",
+          "sublabel": "extract, render, generate, sync, check, version",
+          "role": "service",
+          "plane": "control",
+          "parent": "drawctl_boundary",
+          "provenance": ["cmd/drawctl/main.go", "internal/cli", "pkg/config"]
+        },
+        {
+          "id": "skill_manifest",
+          "label": "Agent Plugin & Skill",
+          "sublabel": "plugin.json + skills/drawctl/SKILL.md",
+          "role": "gateway",
+          "plane": "edge",
+          "parent": "drawctl_boundary",
+          "provenance": ["plugin.json", "skills/drawctl/SKILL.md"]
+        },
+        {
+          "id": "git_registries",
+          "label": "Git & IaC Registries",
+          "sublabel": "GitHub, GitLab, Terraform & OpenTofu",
+          "role": "external",
+          "plane": "external"
+        },
+        {
+          "id": "llm_apis",
+          "label": "LLM Providers (Optional)",
+          "sublabel": "Gemini, Anthropic, OpenAI, Ollama",
+          "role": "external",
+          "plane": "external"
+        },
+        {
+          "id": "diagram_artifacts",
+          "label": "Editable Artifacts",
+          "sublabel": ".drawio & self-rendered .drawio.svg",
+          "role": "store",
+          "plane": "state",
+          "provenance": ["pkg/render"]
+        }
+      ],
+      "edges": [
+        {
+          "id": "ctx_dev_cli",
+          "source": "dev_architect",
+          "target": "drawctl_cli",
+          "label": "Run commands / CI",
+          "kind": "control"
+        },
+        {
+          "id": "ctx_agent_skill",
+          "source": "ai_agent",
+          "target": "skill_manifest",
+          "label": "Load SKILL.md",
+          "kind": "config"
+        },
+        {
+          "id": "ctx_skill_cli",
+          "source": "skill_manifest",
+          "target": "drawctl_cli",
+          "label": "Invoke extract/render",
+          "kind": "control"
+        },
+        {
+          "id": "ctx_cli_git",
+          "source": "drawctl_cli",
+          "target": "git_registries",
+          "label": "Shallow fetch (https)",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "id": "ctx_cli_llm",
+          "source": "drawctl_cli",
+          "target": "llm_apis",
+          "label": "Synthesize IR (https)",
+          "protocol": "https",
+          "kind": "async"
+        },
+        {
+          "id": "ctx_cli_out",
+          "source": "drawctl_cli",
+          "target": "diagram_artifacts",
+          "label": "Write XML + SVG",
+          "kind": "data"
+        }
+      ]
+    },
+    {
+      "type": "containers",
+      "title": "CLI & Core Pipeline",
+      "nodes": [
+        {
+          "id": "cli_caller",
+          "label": "Terminal / CI / Agent",
+          "sublabel": "Flags, ENV & drawctl.yaml",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "lane_edge",
+          "label": "CLI Entrypoint & Config",
+          "role": "ingress",
+          "plane": "edge",
+          "provenance": ["cmd/drawctl/main.go", "internal/cli", "pkg/config"]
+        },
+        {
+          "id": "cmd_dispatch",
+          "label": "internal/cli + cmd/drawctl",
+          "sublabel": "extract, render, generate, sync, check, version",
+          "role": "gateway",
+          "plane": "edge",
+          "parent": "lane_edge",
+          "provenance": ["cmd/drawctl/main.go", "internal/cli"]
+        },
+        {
+          "id": "cfg_loader",
+          "label": "pkg/config",
+          "sublabel": "5-layer precedence & strict YAML",
+          "role": "controller",
+          "plane": "edge",
+          "parent": "lane_edge",
+          "provenance": ["pkg/config"]
+        },
+        {
+          "id": "lane_control",
+          "label": "Extraction & Synthesis",
+          "role": "controller",
+          "plane": "control",
+          "provenance": ["pkg/extract", "pkg/facts", "pkg/synth", "pkg/ir"]
+        },
+        {
+          "id": "extractor_pkg",
+          "label": "pkg/extract + pkg/facts",
+          "sublabel": "Go/TS/Proto/Docker/K8s/TF + remote URLs",
+          "role": "service",
+          "plane": "control",
+          "parent": "lane_control",
+          "provenance": ["pkg/extract", "pkg/facts"]
+        },
+        {
+          "id": "synth_pkg",
+          "label": "pkg/synth",
+          "sublabel": "Compaction, LLM adapters & 2-turn repair",
+          "role": "controller",
+          "plane": "control",
+          "parent": "lane_control",
+          "provenance": ["pkg/synth"]
+        },
+        {
+          "id": "ir_pkg",
+          "label": "pkg/ir",
+          "sublabel": "drawctl/ir/v1 schema & provenance gate",
+          "role": "controller",
+          "plane": "control",
+          "parent": "lane_control",
+          "provenance": ["pkg/ir"]
+        },
+        {
+          "id": "lane_data",
+          "label": "Layout, Icons & Geometry",
+          "role": "worker",
+          "plane": "data",
+          "provenance": ["pkg/layout", "pkg/geometry", "pkg/icons"]
+        },
+        {
+          "id": "layout_pkg",
+          "label": "pkg/layout",
+          "sublabel": "4 view solvers & orthogonal router",
+          "role": "worker",
+          "plane": "data",
+          "parent": "lane_data",
+          "provenance": ["pkg/layout"]
+        },
+        {
+          "id": "icons_pkg",
+          "label": "pkg/icons",
+          "sublabel": "AWS4, Azure2, GCP, K8s, TF stencils",
+          "role": "service",
+          "plane": "data",
+          "parent": "lane_data",
+          "provenance": ["pkg/icons"]
+        },
+        {
+          "id": "geometry_pkg",
+          "label": "pkg/geometry",
+          "sublabel": "Rect, LabelRect & overlap validator",
+          "role": "worker",
+          "plane": "data",
+          "parent": "lane_data",
+          "provenance": ["pkg/geometry"]
+        },
+        {
+          "id": "lane_state",
+          "label": "Render & Reconciliation",
+          "role": "store",
+          "plane": "state",
+          "provenance": ["pkg/render", "pkg/syncer"]
+        },
+        {
+          "id": "render_pkg",
+          "label": "pkg/render",
+          "sublabel": "Pure-Go .drawio & .drawio.svg I/O",
+          "role": "store",
+          "plane": "state",
+          "parent": "lane_state",
+          "provenance": ["pkg/render"]
+        },
+        {
+          "id": "sync_pkg",
+          "label": "pkg/syncer",
+          "sublabel": "Preserve layout, staging & stale flags",
+          "role": "service",
+          "plane": "state",
+          "parent": "lane_state",
+          "provenance": ["pkg/syncer"]
+        },
+        {
+          "id": "lane_obs",
+          "label": "Verification & Drift Gate",
+          "role": "observer",
+          "plane": "observability",
+          "provenance": ["pkg/check"]
+        },
+        {
+          "id": "check_pkg",
+          "label": "pkg/check",
+          "sublabel": "Offline provenance & git-churn check",
+          "role": "observer",
+          "plane": "observability",
+          "parent": "lane_obs",
+          "provenance": ["pkg/check"]
+        }
+      ],
+      "edges": [
+        {
+          "id": "c_caller_cli",
+          "source": "cli_caller",
+          "target": "cmd_dispatch",
+          "label": "Invoke subcommand",
+          "kind": "control"
+        },
+        {
+          "id": "c_cli_cfg",
+          "source": "cmd_dispatch",
+          "target": "cfg_loader",
+          "label": "Load layered config",
+          "kind": "config"
+        },
+        {
+          "id": "c_cli_ext",
+          "source": "cmd_dispatch",
+          "target": "extractor_pkg",
+          "label": "extract",
+          "kind": "data"
+        },
+        {
+          "id": "c_ext_synth",
+          "source": "extractor_pkg",
+          "target": "synth_pkg",
+          "label": "RepoFacts JSON",
+          "kind": "data"
+        },
+        {
+          "id": "c_synth_ir",
+          "source": "synth_pkg",
+          "target": "ir_pkg",
+          "label": "Validate IR",
+          "kind": "control"
+        },
+        {
+          "id": "c_ir_layout",
+          "source": "ir_pkg",
+          "target": "layout_pkg",
+          "label": "Validated views",
+          "kind": "data"
+        },
+        {
+          "id": "c_layout_icons",
+          "source": "layout_pkg",
+          "target": "icons_pkg",
+          "label": "Resolve icon specs",
+          "kind": "config"
+        },
+        {
+          "id": "c_layout_geom",
+          "source": "layout_pkg",
+          "target": "geometry_pkg",
+          "label": "Verify 0 overlaps",
+          "kind": "control"
+        },
+        {
+          "id": "c_geom_render",
+          "source": "geometry_pkg",
+          "target": "render_pkg",
+          "label": "SolvedWorkbook",
+          "kind": "data"
+        },
+        {
+          "id": "c_render_sync",
+          "source": "render_pkg",
+          "target": "sync_pkg",
+          "label": "DecodedWorkbook",
+          "kind": "data"
+        },
+        {
+          "id": "c_render_check",
+          "source": "render_pkg",
+          "target": "check_pkg",
+          "label": "Read provenance",
+          "kind": "observe"
+        }
+      ]
+    },
+    {
+      "type": "sequence",
+      "title": "Generate, Sync & Check Lifecycle",
+      "nodes": [
+        {
+          "id": "seq_user",
+          "label": "CLI / CI / Agent",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "seq_extract",
+          "label": "pkg/extract",
+          "sublabel": "Facts & secret redlines",
+          "role": "service",
+          "plane": "control",
+          "provenance": ["pkg/extract", "pkg/facts"]
+        },
+        {
+          "id": "seq_synth",
+          "label": "pkg/synth + pkg/ir",
+          "sublabel": "Synthesize & validate",
+          "role": "controller",
+          "plane": "control",
+          "provenance": ["pkg/synth", "pkg/ir"]
+        },
+        {
+          "id": "seq_layout",
+          "label": "pkg/layout + geometry",
+          "sublabel": "Solve & route edges",
+          "role": "worker",
+          "plane": "data",
+          "provenance": ["pkg/layout", "pkg/geometry", "pkg/icons"]
+        },
+        {
+          "id": "seq_render",
+          "label": "pkg/render + syncer",
+          "sublabel": ".drawio & .drawio.svg",
+          "role": "store",
+          "plane": "state",
+          "provenance": ["pkg/render", "pkg/syncer"]
+        },
+        {
+          "id": "seq_check",
+          "label": "pkg/check",
+          "sublabel": "Zero-LLM drift gate",
+          "role": "observer",
+          "plane": "observability",
+          "provenance": ["pkg/check"]
+        }
+      ],
+      "edges": [],
+      "steps": [
+        {
+          "phase": "1. Extract & Synthesize",
+          "from": "seq_user",
+          "to": "seq_extract",
+          "label": "extract [path|url]",
+          "kind": "sync"
+        },
+        {
+          "phase": "1. Extract & Synthesize",
+          "from": "seq_extract",
+          "to": "seq_synth",
+          "label": "RepoFacts (drawctl/facts/v1)",
+          "kind": "data"
+        },
+        {
+          "phase": "1. Extract & Synthesize",
+          "from": "seq_synth",
+          "to": "seq_synth",
+          "label": "Validate IR (up to 2 repair turns)",
+          "kind": "control"
+        },
+        {
+          "phase": "2. Layout & Dual Render",
+          "from": "seq_synth",
+          "to": "seq_layout",
+          "label": "Validated DiagramIR",
+          "kind": "sync"
+        },
+        {
+          "phase": "2. Layout & Dual Render",
+          "from": "seq_layout",
+          "to": "seq_render",
+          "label": "SolvedWorkbook (0 overlaps)",
+          "kind": "data"
+        },
+        {
+          "phase": "2. Layout & Dual Render",
+          "from": "seq_render",
+          "to": "seq_user",
+          "label": "Emit .drawio + .drawio.svg",
+          "kind": "return"
+        },
+        {
+          "phase": "3. Offline CI Check",
+          "from": "seq_user",
+          "to": "seq_check",
+          "label": "check --repo . --strict",
+          "kind": "sync"
+        },
+        {
+          "phase": "3. Offline CI Check",
+          "from": "seq_check",
+          "to": "seq_render",
+          "label": "Decode embedded mxfile",
+          "kind": "observe"
+        },
+        {
+          "phase": "3. Offline CI Check",
+          "from": "seq_check",
+          "to": "seq_user",
+          "label": "Exit 0 (clean) | 1 (drift)",
+          "kind": "return"
+        }
+      ]
+    },
+    {
+      "type": "deployment",
+      "title": "Build, Distribution & CI Topology",
+      "nodes": [
+        {
+          "id": "gh_repo",
+          "label": "GitHub Repo (amanmagar/drawctl)",
+          "role": "zone",
+          "plane": "edge",
+          "provenance": ["go.mod", "plugin.json"]
+        },
+        {
+          "id": "gh_ci",
+          "label": "GitHub Actions CI",
+          "sublabel": "ci.yml: test, race, lint, govulncheck",
+          "role": "controller",
+          "plane": "control",
+          "parent": "gh_repo",
+          "provenance": [".github/workflows/ci.yml", ".golangci.yml"]
+        },
+        {
+          "id": "gh_release",
+          "label": "GoReleaser Pipeline",
+          "sublabel": "release.yml + .goreleaser.yaml (v* tags)",
+          "role": "worker",
+          "plane": "data",
+          "parent": "gh_repo",
+          "provenance": [".github/workflows/release.yml", ".goreleaser.yaml"]
+        },
+        {
+          "id": "dev_machine",
+          "label": "Developer / CI Runner",
+          "role": "cluster",
+          "plane": "data",
+          "provenance": ["cmd/drawctl/main.go", "drawctl.yaml"]
+        },
+        {
+          "id": "static_bin",
+          "label": "drawctl Static Binary",
+          "sublabel": "CGO_ENABLED=0 (linux/darwin/windows)",
+          "role": "service",
+          "plane": "data",
+          "parent": "dev_machine",
+          "provenance": ["cmd/drawctl/main.go", "internal/cli"]
+        },
+        {
+          "id": "agent_skill",
+          "label": "Bundled Agent Plugin",
+          "sublabel": "plugin.json + skills/drawctl/SKILL.md",
+          "role": "gateway",
+          "plane": "edge",
+          "parent": "dev_machine",
+          "provenance": ["plugin.json", "skills/drawctl/SKILL.md"]
+        },
+        {
+          "id": "repo_docs",
+          "label": "Repository Artifacts",
+          "sublabel": "drawctl.yaml & docs/architecture.*",
+          "role": "store",
+          "plane": "state",
+          "parent": "dev_machine",
+          "provenance": ["drawctl.yaml", "docs/commands.md", "docs/usage.md"]
+        }
+      ],
+      "edges": [
+        {
+          "id": "dep_ci_bin",
+          "source": "gh_ci",
+          "target": "static_bin",
+          "label": "Verify build & check --strict",
+          "kind": "observe"
+        },
+        {
+          "id": "dep_rel_bin",
+          "source": "gh_release",
+          "target": "static_bin",
+          "label": "Publish archives + checksums",
+          "kind": "data"
+        },
+        {
+          "id": "dep_skill_bin",
+          "source": "agent_skill",
+          "target": "static_bin",
+          "label": "Exec on PATH",
+          "kind": "control"
+        },
+        {
+          "id": "dep_bin_docs",
+          "source": "static_bin",
+          "target": "repo_docs",
+          "label": "Emit & check artifacts",
+          "kind": "data"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,615 @@
+{
+  "schema": "drawctl/ir/v1",
+  "metadata": {
+    "title": "Azure AVM Virtual Network Architecture",
+    "repo": "github.com/Azure/terraform-azurerm-avm-res-network-virtualnetwork",
+    "commit": "27d44f7edbac1cb49a1c15527707b27f68dc20b8"
+  },
+  "views": [
+    {
+      "type": "context",
+      "title": "System Context",
+      "nodes": [
+        {
+          "id": "net_architect",
+          "label": "Cloud Network Architect",
+          "sublabel": "Terraform CLI / AzAPI",
+          "role": "client",
+          "icon": "azure:client",
+          "plane": "external"
+        },
+        {
+          "id": "avm_vnet_mod",
+          "label": "avm-res-network-virtualnetwork",
+          "sublabel": "Azure Verified Module (AzAPI)",
+          "role": "boundary",
+          "icon": "terraform",
+          "plane": "control",
+          "provenance": ["main.tf", "main.subnet.tf", "main.peering.tf", "main.interfaces.tf"]
+        },
+        {
+          "id": "core_vnet",
+          "label": "Core VNet Resource",
+          "sublabel": "azapi_resource.vnet & DDoS",
+          "role": "control",
+          "icon": "azure:vnet",
+          "plane": "control",
+          "parent": "avm_vnet_mod",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "subnet_mod",
+          "label": "Subnet & IPAM Submodule",
+          "sublabel": "modules/subnet (Delegation)",
+          "role": "worker",
+          "icon": "azure:subnet",
+          "plane": "data",
+          "parent": "avm_vnet_mod",
+          "provenance": ["main.subnet.tf", "modules/subnet/main.tf", "modules/subnet/ipam.tf"]
+        },
+        {
+          "id": "peering_mod",
+          "label": "Peering & Address Sync",
+          "sublabel": "modules/peering",
+          "role": "gateway",
+          "icon": "azure:peering",
+          "plane": "edge",
+          "parent": "avm_vnet_mod",
+          "provenance": ["main.peering.tf", "modules/peering/main.tf"]
+        },
+        {
+          "id": "arm_api",
+          "label": "Azure Resource Manager",
+          "sublabel": "AzAPI Virtual Networks",
+          "role": "external_system",
+          "icon": "azure:subscription",
+          "plane": "external"
+        },
+        {
+          "id": "entra_rbac",
+          "label": "Entra ID & RBAC",
+          "sublabel": "avm-utl-interfaces Roles",
+          "role": "idp",
+          "icon": "azure:entra",
+          "plane": "external"
+        },
+        {
+          "id": "peer_vnet",
+          "label": "Remote / Hub VNet",
+          "sublabel": "Cross-VNet Peering Target",
+          "role": "external_system",
+          "icon": "azure:vnet",
+          "plane": "external"
+        },
+        {
+          "id": "az_monitor",
+          "label": "Azure Monitor / LAW",
+          "sublabel": "Diagnostic Logs & Telemetry",
+          "role": "observer",
+          "icon": "azure:log_analytics",
+          "plane": "external"
+        }
+      ],
+      "edges": [
+        {
+          "id": "arch_to_core",
+          "source": "net_architect",
+          "target": "core_vnet",
+          "label": "terraform apply",
+          "protocol": "azapi",
+          "kind": "control"
+        },
+        {
+          "id": "core_to_subnet",
+          "source": "core_vnet",
+          "target": "subnet_mod",
+          "label": "Parent VNet ID",
+          "kind": "config"
+        },
+        {
+          "id": "core_to_peer",
+          "source": "core_vnet",
+          "target": "peering_mod",
+          "label": "Address Spaces",
+          "kind": "config"
+        },
+        {
+          "id": "core_to_arm",
+          "source": "core_vnet",
+          "target": "arm_api",
+          "label": "Provision VNet",
+          "protocol": "https",
+          "kind": "control"
+        },
+        {
+          "id": "subnet_to_entra",
+          "source": "subnet_mod",
+          "target": "entra_rbac",
+          "label": "Role Assignments",
+          "protocol": "rbac",
+          "kind": "config"
+        },
+        {
+          "id": "peer_to_remote",
+          "source": "peering_mod",
+          "target": "peer_vnet",
+          "label": "VNet Peering",
+          "protocol": "vnet",
+          "kind": "data"
+        },
+        {
+          "id": "core_to_mon",
+          "source": "core_vnet",
+          "target": "az_monitor",
+          "label": "Diagnostics",
+          "protocol": "tls",
+          "kind": "observe"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "type": "containers",
+      "title": "AVM VNet Module Planes",
+      "nodes": [
+        {
+          "id": "tf_caller",
+          "label": "Terraform Caller",
+          "sublabel": "registry.terraform.io AVM",
+          "role": "client",
+          "icon": "terraform",
+          "plane": "external"
+        },
+        {
+          "id": "ddos_protect",
+          "label": "DDoS & Encryption",
+          "sublabel": "VNet Security Profile",
+          "role": "ingress",
+          "icon": "azure:ddos",
+          "plane": "edge",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "peer_ctrl",
+          "label": "Peering Controller",
+          "sublabel": "azapi_resource.address_space_peering",
+          "role": "gateway",
+          "icon": "azure:peering",
+          "plane": "edge",
+          "provenance": ["modules/peering/main.tf"]
+        },
+        {
+          "id": "vnet_core",
+          "label": "Virtual Network",
+          "sublabel": "azapi_resource.vnet",
+          "role": "control",
+          "icon": "azure:vnet",
+          "plane": "control",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "avm_interfaces",
+          "label": "AVM Interfaces & RBAC",
+          "sublabel": "avm-utl-interfaces & Locks",
+          "role": "controller",
+          "icon": "azure:entra",
+          "plane": "control",
+          "provenance": ["main.interfaces.tf"]
+        },
+        {
+          "id": "subnet_child",
+          "label": "Subnet Submodule",
+          "sublabel": "modules/subnet/main.tf",
+          "role": "worker",
+          "icon": "azure:subnet",
+          "plane": "data",
+          "provenance": ["modules/subnet/main.tf"]
+        },
+        {
+          "id": "ipam_child",
+          "label": "IPAM Allocation",
+          "sublabel": "azapi_resource.subnet_ipam",
+          "role": "service",
+          "icon": "azure:route_table",
+          "plane": "data",
+          "provenance": ["modules/subnet/ipam.tf"]
+        },
+        {
+          "id": "subnet_rbac",
+          "label": "Subnet Role Assignments",
+          "sublabel": "azapi_resource.role_assignments",
+          "role": "secret_store",
+          "icon": "azure:lock",
+          "plane": "state",
+          "provenance": ["modules/subnet/main.tf"]
+        },
+        {
+          "id": "diag_sink",
+          "label": "Diagnostic Settings",
+          "sublabel": "azapi_resource.diagnostic_settings",
+          "role": "observer",
+          "icon": "azure:diagnostics",
+          "plane": "observability",
+          "provenance": ["main.interfaces.tf"]
+        },
+        {
+          "id": "telemetry_res",
+          "label": "AVM Telemetry",
+          "sublabel": "main.telemetry.tf",
+          "role": "observer",
+          "icon": "azure:monitor",
+          "plane": "observability",
+          "provenance": ["main.telemetry.tf"]
+        }
+      ],
+      "edges": [
+        {
+          "id": "caller_to_vnet",
+          "source": "tf_caller",
+          "target": "vnet_core",
+          "label": "Deploy AVM",
+          "protocol": "azapi",
+          "kind": "control"
+        },
+        {
+          "id": "ddos_to_vnet",
+          "source": "ddos_protect",
+          "target": "vnet_core",
+          "label": "Protect Prefix",
+          "kind": "config"
+        },
+        {
+          "id": "peer_to_vnet",
+          "source": "peer_ctrl",
+          "target": "vnet_core",
+          "label": "Sync Spaces",
+          "protocol": "azapi",
+          "kind": "data"
+        },
+        {
+          "id": "vnet_to_iface",
+          "source": "vnet_core",
+          "target": "avm_interfaces",
+          "label": "Attach Locks/RBAC",
+          "protocol": "rbac",
+          "kind": "config"
+        },
+        {
+          "id": "vnet_to_subnet",
+          "source": "vnet_core",
+          "target": "subnet_child",
+          "label": "Manage Subnets",
+          "protocol": "azapi",
+          "kind": "data"
+        },
+        {
+          "id": "vnet_to_ipam",
+          "source": "vnet_core",
+          "target": "ipam_child",
+          "label": "IPAM Pool CIDR",
+          "kind": "data"
+        },
+        {
+          "id": "subnet_to_rbac",
+          "source": "subnet_child",
+          "target": "subnet_rbac",
+          "label": "Scope RBAC",
+          "protocol": "rbac",
+          "kind": "config"
+        },
+        {
+          "id": "vnet_to_diag",
+          "source": "vnet_core",
+          "target": "diag_sink",
+          "label": "Metric Logs",
+          "protocol": "tls",
+          "kind": "observe"
+        },
+        {
+          "id": "iface_to_tel",
+          "source": "avm_interfaces",
+          "target": "telemetry_res",
+          "label": "Deploy PID",
+          "kind": "observe"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "type": "sequence",
+      "title": "AVM VNet Provisioning Lifecycle",
+      "nodes": [
+        {
+          "id": "tf_cli",
+          "label": "Terraform",
+          "sublabel": "AzAPI Provider",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "vnet_res",
+          "label": "Virtual Network",
+          "sublabel": "main.tf",
+          "role": "control",
+          "plane": "control",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "subnet_sub",
+          "label": "Subnet Module",
+          "sublabel": "modules/subnet",
+          "role": "worker",
+          "plane": "data",
+          "provenance": ["modules/subnet/main.tf", "modules/subnet/ipam.tf"]
+        },
+        {
+          "id": "peering_sub",
+          "label": "Peering Module",
+          "sublabel": "modules/peering",
+          "role": "gateway",
+          "plane": "edge",
+          "provenance": ["modules/peering/main.tf"]
+        },
+        {
+          "id": "gov_iface",
+          "label": "RBAC & Diag",
+          "sublabel": "main.interfaces.tf",
+          "role": "observer",
+          "plane": "observability",
+          "provenance": ["main.interfaces.tf"]
+        }
+      ],
+      "edges": [],
+      "steps": [
+        {
+          "order": 1,
+          "phase": "Core VNet",
+          "from": "tf_cli",
+          "to": "vnet_res",
+          "label": "Create azapi_resource.vnet",
+          "protocol": "azapi",
+          "kind": "sync"
+        },
+        {
+          "order": 2,
+          "phase": "Core VNet",
+          "from": "vnet_res",
+          "to": "tf_cli",
+          "label": "Return VNet Resource ID",
+          "kind": "return"
+        },
+        {
+          "order": 3,
+          "phase": "Subnets & IPAM",
+          "from": "tf_cli",
+          "to": "subnet_sub",
+          "label": "Provision static & IPAM subnets",
+          "protocol": "azapi",
+          "kind": "control"
+        },
+        {
+          "order": 4,
+          "phase": "Subnets & IPAM",
+          "from": "subnet_sub",
+          "to": "vnet_res",
+          "label": "Attach delegations, NSG & routes",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "order": 5,
+          "phase": "Peering Sync",
+          "from": "tf_cli",
+          "to": "peering_sub",
+          "label": "Create address space peering",
+          "protocol": "azapi",
+          "kind": "control"
+        },
+        {
+          "order": 6,
+          "phase": "Peering Sync",
+          "from": "peering_sub",
+          "to": "vnet_res",
+          "label": "Sync remote address spaces",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "order": 7,
+          "phase": "Governance",
+          "from": "tf_cli",
+          "to": "gov_iface",
+          "label": "Bind RBAC, locks & diagnostics",
+          "protocol": "rbac",
+          "kind": "config"
+        },
+        {
+          "order": 8,
+          "phase": "Governance",
+          "from": "gov_iface",
+          "to": "vnet_res",
+          "label": "Stream logs & metrics",
+          "protocol": "tls",
+          "kind": "observe"
+        }
+      ]
+    },
+    {
+      "type": "deployment",
+      "title": "Azure VNet Deployment Topology",
+      "nodes": [
+        {
+          "id": "ops_cli",
+          "label": "Platform Operator",
+          "sublabel": "AzAPI / Terraform CLI",
+          "role": "client",
+          "icon": "azure:client",
+          "plane": "external"
+        },
+        {
+          "id": "az_rg",
+          "label": "Azure Resource Group",
+          "sublabel": "AVM Governance Scope",
+          "role": "namespace",
+          "icon": "azure:resource_group",
+          "plane": "control",
+          "provenance": ["main.tf", "main.interfaces.tf"]
+        },
+        {
+          "id": "az_vnet",
+          "label": "Virtual Network (azapi_resource.vnet)",
+          "sublabel": "Address Space & Encryption",
+          "role": "vpc",
+          "icon": "azure:vnet",
+          "plane": "data",
+          "parent": "az_rg",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "sub_app",
+          "label": "Workload Subnet",
+          "sublabel": "modules/subnet/main.tf",
+          "role": "subnet",
+          "icon": "azure:subnet",
+          "plane": "data",
+          "parent": "az_vnet",
+          "network_zone": "private",
+          "provenance": ["modules/subnet/main.tf"]
+        },
+        {
+          "id": "dep_nsg",
+          "label": "Network Security Group",
+          "sublabel": "Subnet NSG Attachment",
+          "role": "ingress",
+          "icon": "azure:nsg",
+          "plane": "edge",
+          "parent": "sub_app",
+          "provenance": ["modules/subnet/main.tf"]
+        },
+        {
+          "id": "dep_rt",
+          "label": "Route Table",
+          "sublabel": "UDR & Service Endpoints",
+          "role": "gateway",
+          "icon": "azure:route_table",
+          "plane": "edge",
+          "parent": "sub_app",
+          "provenance": ["modules/subnet/main.tf"]
+        },
+        {
+          "id": "dep_ipam",
+          "label": "IPAM Subnet Pool",
+          "sublabel": "azapi_resource.subnet_ipam",
+          "role": "service",
+          "icon": "azure:nat",
+          "plane": "data",
+          "parent": "sub_app",
+          "provenance": ["modules/subnet/ipam.tf"]
+        },
+        {
+          "id": "dep_peer",
+          "label": "VNet Peering Link",
+          "sublabel": "modules/peering/main.tf",
+          "role": "gateway",
+          "icon": "azure:peering",
+          "plane": "edge",
+          "parent": "az_vnet",
+          "provenance": ["modules/peering/main.tf"]
+        },
+        {
+          "id": "dep_ddos",
+          "label": "DDoS Protection",
+          "sublabel": "VNet Security Plan",
+          "role": "ingress",
+          "icon": "azure:ddos",
+          "plane": "edge",
+          "parent": "az_vnet",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "dep_lock",
+          "label": "RBAC & Resource Locks",
+          "sublabel": "main.interfaces.tf",
+          "role": "secret_store",
+          "icon": "azure:lock",
+          "plane": "state",
+          "provenance": ["main.interfaces.tf"]
+        },
+        {
+          "id": "dep_remote_vnet",
+          "label": "Remote Hub VNet",
+          "sublabel": "Cross-VNet Address Sync",
+          "role": "external_system",
+          "icon": "azure:vnet",
+          "plane": "external"
+        },
+        {
+          "id": "dep_diag",
+          "label": "Diagnostic Settings",
+          "sublabel": "Log Analytics / Monitor",
+          "role": "observer",
+          "icon": "azure:diagnostics",
+          "plane": "observability",
+          "provenance": ["main.interfaces.tf"]
+        }
+      ],
+      "edges": [
+        {
+          "id": "ops_to_ddos",
+          "source": "ops_cli",
+          "target": "dep_ddos",
+          "label": "Configure VNet",
+          "protocol": "azapi",
+          "kind": "control"
+        },
+        {
+          "id": "ddos_to_nsg",
+          "source": "dep_ddos",
+          "target": "dep_nsg",
+          "label": "Protect Subnet",
+          "kind": "config"
+        },
+        {
+          "id": "nsg_to_ipam",
+          "source": "dep_nsg",
+          "target": "dep_ipam",
+          "label": "Allow Traffic",
+          "kind": "data"
+        },
+        {
+          "id": "rt_to_peer",
+          "source": "dep_rt",
+          "target": "dep_peer",
+          "label": "Next Hop",
+          "protocol": "vnet",
+          "kind": "data"
+        },
+        {
+          "id": "peer_to_remote",
+          "source": "dep_peer",
+          "target": "dep_remote_vnet",
+          "label": "Peering Tunnel",
+          "protocol": "vnet",
+          "kind": "data"
+        },
+        {
+          "id": "ipam_to_lock",
+          "source": "dep_ipam",
+          "target": "dep_lock",
+          "label": "Scope RBAC",
+          "protocol": "rbac",
+          "kind": "config"
+        },
+        {
+          "id": "nsg_to_diag",
+          "source": "dep_nsg",
+          "target": "dep_diag",
+          "label": "Flow Logs",
+          "protocol": "tls",
+          "kind": "observe"
+        }
+      ],
+      "steps": []
+    }
+  ]
+}

@@ -1,0 +1,723 @@
+{
+  "schema": "drawctl/ir/v1",
+  "metadata": {
+    "title": "terraform-aws-eks Architecture",
+    "repo": "github.com/terraform-aws-modules/terraform-aws-eks",
+    "commit": "f057d60777dce405957db9afe9a22cac1783a365"
+  },
+  "views": [
+    {
+      "type": "context",
+      "title": "System Context",
+      "nodes": [
+        {
+          "id": "platform_engineer",
+          "label": "Platform Engineer",
+          "sublabel": "Terraform CLI / CI/CD",
+          "role": "client",
+          "icon": "aws:client",
+          "plane": "external"
+        },
+        {
+          "id": "eks_module",
+          "label": "terraform-aws-eks",
+          "sublabel": "Root IaC Module",
+          "role": "boundary",
+          "icon": "terraform",
+          "plane": "control",
+          "provenance": ["main.tf", "node_groups.tf", "variables.tf", "outputs.tf"]
+        },
+        {
+          "id": "cluster_access",
+          "label": "Cluster & Access Mgmt",
+          "sublabel": "EKS API, Access Entries, Addons",
+          "role": "control",
+          "icon": "aws_eks_cluster",
+          "plane": "control",
+          "parent": "eks_module",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "compute_submodules",
+          "label": "Compute Submodules",
+          "sublabel": "Managed, Self-Managed, Fargate",
+          "role": "worker",
+          "icon": "aws_ec2",
+          "plane": "data",
+          "parent": "eks_module",
+          "provenance": [
+            "node_groups.tf",
+            "modules/eks-managed-node-group/main.tf",
+            "modules/self-managed-node-group/main.tf",
+            "modules/fargate-profile/main.tf"
+          ]
+        },
+        {
+          "id": "karpenter_capability",
+          "label": "Karpenter & Capabilities",
+          "sublabel": "Autoscaling, Hybrid & Addons",
+          "role": "controller",
+          "icon": "karpenter",
+          "plane": "control",
+          "parent": "eks_module",
+          "provenance": [
+            "modules/karpenter/main.tf",
+            "modules/capability/main.tf",
+            "modules/hybrid-node-role/main.tf"
+          ]
+        },
+        {
+          "id": "aws_eks_api",
+          "label": "AWS EKS Service",
+          "sublabel": "Control Plane & Addon APIs",
+          "role": "external_system",
+          "icon": "aws:eks",
+          "plane": "external"
+        },
+        {
+          "id": "aws_iam_oidc",
+          "label": "AWS IAM & OIDC",
+          "sublabel": "Roles, IRSA & Pod Identity",
+          "role": "idp",
+          "icon": "aws:iam",
+          "plane": "external"
+        },
+        {
+          "id": "aws_vpc_ec2",
+          "label": "AWS VPC / EC2 / ASG",
+          "sublabel": "Subnets, SGs, Launch Templates",
+          "role": "external_system",
+          "icon": "aws:vpc",
+          "plane": "external"
+        },
+        {
+          "id": "aws_kms_cw",
+          "label": "AWS KMS & CloudWatch",
+          "sublabel": "Envelope Encryption & Logs",
+          "role": "kms",
+          "icon": "aws:kms",
+          "plane": "external"
+        }
+      ],
+      "edges": [
+        {
+          "id": "eng_to_cluster",
+          "source": "platform_engineer",
+          "target": "cluster_access",
+          "label": "terraform apply",
+          "protocol": "hcl",
+          "kind": "control"
+        },
+        {
+          "id": "cluster_to_compute",
+          "source": "cluster_access",
+          "target": "compute_submodules",
+          "label": "Cluster Endpoint & CA",
+          "kind": "config"
+        },
+        {
+          "id": "cluster_to_karpenter",
+          "source": "cluster_access",
+          "target": "karpenter_capability",
+          "label": "Pod Identity & Access",
+          "kind": "control"
+        },
+        {
+          "id": "cluster_to_eks",
+          "source": "cluster_access",
+          "target": "aws_eks_api",
+          "label": "Provision Cluster",
+          "protocol": "https",
+          "kind": "control"
+        },
+        {
+          "id": "karpenter_to_iam",
+          "source": "karpenter_capability",
+          "target": "aws_iam_oidc",
+          "label": "Roles & Policies",
+          "protocol": "iam",
+          "kind": "config"
+        },
+        {
+          "id": "compute_to_ec2",
+          "source": "compute_submodules",
+          "target": "aws_vpc_ec2",
+          "label": "EC2 & ASG",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "id": "cluster_to_kms",
+          "source": "cluster_access",
+          "target": "aws_kms_cw",
+          "label": "KMS & Logs",
+          "protocol": "aws",
+          "kind": "observe"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "type": "containers",
+      "title": "Module & Resource Planes",
+      "nodes": [
+        {
+          "id": "tf_caller",
+          "label": "Terraform Caller",
+          "sublabel": "Root Variables & Providers",
+          "role": "client",
+          "icon": "terraform",
+          "plane": "external"
+        },
+        {
+          "id": "eks_access_ep",
+          "label": "API Access & Entries",
+          "sublabel": "aws_eks_access_entry",
+          "role": "gateway",
+          "icon": "aws_eks_access_entry",
+          "plane": "edge",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "security_groups",
+          "label": "Cluster & Node SGs",
+          "sublabel": "Ingress/Egress SG Rules",
+          "role": "ingress",
+          "icon": "aws_security_group",
+          "plane": "edge",
+          "provenance": ["main.tf", "node_groups.tf"]
+        },
+        {
+          "id": "eks_control_plane",
+          "label": "EKS Control Plane",
+          "sublabel": "aws_eks_cluster & Addons",
+          "role": "control",
+          "icon": "aws_eks_cluster",
+          "plane": "control",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "iam_oidc_roles",
+          "label": "IAM, OIDC & Pod Identity",
+          "sublabel": "Roles, Policies & IRSA",
+          "role": "controller",
+          "icon": "aws_iam_role",
+          "plane": "control",
+          "provenance": ["main.tf", "node_groups.tf", "modules/hybrid-node-role/main.tf"]
+        },
+        {
+          "id": "karpenter_ctrl",
+          "label": "Karpenter Controller",
+          "sublabel": "SQS Queue & EventBridge",
+          "role": "controller",
+          "icon": "karpenter",
+          "plane": "control",
+          "provenance": ["modules/karpenter/main.tf", "modules/karpenter/policy.tf"]
+        },
+        {
+          "id": "managed_ng",
+          "label": "Managed Node Group",
+          "sublabel": "aws_eks_node_group",
+          "role": "worker",
+          "icon": "aws_eks_node_group",
+          "plane": "data",
+          "provenance": ["modules/eks-managed-node-group/main.tf"]
+        },
+        {
+          "id": "self_managed_ng",
+          "label": "Self-Managed Node Group",
+          "sublabel": "aws_autoscaling_group",
+          "role": "worker",
+          "icon": "aws_autoscaling_group",
+          "plane": "data",
+          "provenance": ["modules/self-managed-node-group/main.tf"]
+        },
+        {
+          "id": "fargate_profile",
+          "label": "Fargate Profile",
+          "sublabel": "aws_eks_fargate_profile",
+          "role": "service",
+          "icon": "aws_eks_fargate_profile",
+          "plane": "data",
+          "provenance": ["modules/fargate-profile/main.tf"]
+        },
+        {
+          "id": "kms_key",
+          "label": "KMS Encryption Key",
+          "sublabel": "module.kms (Secrets)",
+          "role": "secret_store",
+          "icon": "aws_kms_key",
+          "plane": "state",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "user_data_lt",
+          "label": "User Data & SSM AMI",
+          "sublabel": "Launch Templates & cloudinit",
+          "role": "store",
+          "icon": "aws_launch_template",
+          "plane": "state",
+          "provenance": ["modules/_user_data/main.tf", "modules/self-managed-node-group/main.tf"]
+        },
+        {
+          "id": "cw_logs",
+          "label": "CloudWatch Log Group",
+          "sublabel": "Control Plane Audit Logs",
+          "role": "observer",
+          "icon": "aws_cloudwatch_log_group",
+          "plane": "observability",
+          "provenance": ["main.tf"]
+        }
+      ],
+      "edges": [
+        {
+          "id": "caller_to_access",
+          "source": "tf_caller",
+          "target": "eks_access_ep",
+          "label": "Configure Access",
+          "protocol": "https",
+          "kind": "control"
+        },
+        {
+          "id": "access_to_cp",
+          "source": "eks_access_ep",
+          "target": "eks_control_plane",
+          "label": "AuthZ Policies",
+          "protocol": "iam",
+          "kind": "control"
+        },
+        {
+          "id": "sg_to_cp",
+          "source": "security_groups",
+          "target": "eks_control_plane",
+          "label": "Attach SG",
+          "protocol": "tls",
+          "kind": "config"
+        },
+        {
+          "id": "cp_to_iam",
+          "source": "eks_control_plane",
+          "target": "iam_oidc_roles",
+          "label": "OIDC Issuer",
+          "protocol": "oidc",
+          "kind": "config"
+        },
+        {
+          "id": "karpenter_to_mng",
+          "source": "karpenter_ctrl",
+          "target": "managed_ng",
+          "label": "Interruption Events",
+          "protocol": "sqs",
+          "kind": "async"
+        },
+        {
+          "id": "cp_to_mng",
+          "source": "eks_control_plane",
+          "target": "managed_ng",
+          "label": "Register Nodes",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "id": "cp_to_smng",
+          "source": "eks_control_plane",
+          "target": "self_managed_ng",
+          "label": "Node Bootstrap",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "id": "cp_to_fargate",
+          "source": "eks_control_plane",
+          "target": "fargate_profile",
+          "label": "Schedule Pods",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "id": "mng_to_ud",
+          "source": "managed_ng",
+          "target": "user_data_lt",
+          "label": "Launch Template",
+          "kind": "config"
+        },
+        {
+          "id": "cp_to_kms",
+          "source": "eks_control_plane",
+          "target": "kms_key",
+          "label": "Envelope Encrypt",
+          "protocol": "kms",
+          "kind": "config"
+        },
+        {
+          "id": "cp_to_cw",
+          "source": "eks_control_plane",
+          "target": "cw_logs",
+          "label": "Cluster Logs",
+          "protocol": "tls",
+          "kind": "observe"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "type": "sequence",
+      "title": "EKS Provisioning Lifecycle",
+      "nodes": [
+        {
+          "id": "tf_cli",
+          "label": "Terraform",
+          "sublabel": "Root Module",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "iam_kms",
+          "label": "IAM & KMS",
+          "sublabel": "Roles & Encryption",
+          "role": "secret_store",
+          "plane": "state",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "eks_cp",
+          "label": "EKS Cluster",
+          "sublabel": "aws_eks_cluster",
+          "role": "control",
+          "plane": "control",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "user_data",
+          "label": "User Data / LT",
+          "sublabel": "_user_data & SSM",
+          "role": "store",
+          "plane": "state",
+          "provenance": ["modules/_user_data/main.tf", "modules/self-managed-node-group/main.tf"]
+        },
+        {
+          "id": "node_groups",
+          "label": "Compute Nodes",
+          "sublabel": "MNG / ASG / Fargate",
+          "role": "worker",
+          "plane": "data",
+          "provenance": ["node_groups.tf", "modules/eks-managed-node-group/main.tf"]
+        },
+        {
+          "id": "karpenter",
+          "label": "Karpenter",
+          "sublabel": "SQS & Pod Identity",
+          "role": "controller",
+          "plane": "control",
+          "provenance": ["modules/karpenter/main.tf"]
+        }
+      ],
+      "edges": [],
+      "steps": [
+        {
+          "order": 1,
+          "phase": "Bootstrap Security",
+          "from": "tf_cli",
+          "to": "iam_kms",
+          "label": "Create cluster role, SG & KMS",
+          "protocol": "aws",
+          "kind": "control"
+        },
+        {
+          "order": 2,
+          "phase": "Bootstrap Security",
+          "from": "iam_kms",
+          "to": "tf_cli",
+          "label": "Role ARN & Key ARN",
+          "kind": "return"
+        },
+        {
+          "order": 3,
+          "phase": "Control Plane",
+          "from": "tf_cli",
+          "to": "eks_cp",
+          "label": "Create aws_eks_cluster & OIDC",
+          "protocol": "https",
+          "kind": "sync"
+        },
+        {
+          "order": 4,
+          "phase": "Control Plane",
+          "from": "eks_cp",
+          "to": "iam_kms",
+          "label": "Bind CloudWatch & envelope key",
+          "protocol": "kms",
+          "kind": "config"
+        },
+        {
+          "order": 5,
+          "phase": "Control Plane",
+          "from": "eks_cp",
+          "to": "tf_cli",
+          "label": "Endpoint, CA cert & OIDC URL",
+          "kind": "return"
+        },
+        {
+          "order": 6,
+          "phase": "Compute Provisioning",
+          "from": "tf_cli",
+          "to": "user_data",
+          "label": "Render cloudinit & read SSM AMI",
+          "protocol": "hcl",
+          "kind": "config"
+        },
+        {
+          "order": 7,
+          "phase": "Compute Provisioning",
+          "from": "user_data",
+          "to": "node_groups",
+          "label": "Attach Launch Template",
+          "protocol": "ec2",
+          "kind": "config"
+        },
+        {
+          "order": 8,
+          "phase": "Compute Provisioning",
+          "from": "node_groups",
+          "to": "eks_cp",
+          "label": "Register nodes & join cluster",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "order": 9,
+          "phase": "Addons & Autoscaling",
+          "from": "tf_cli",
+          "to": "karpenter",
+          "label": "Create SQS queue & EventBridge",
+          "protocol": "aws",
+          "kind": "control"
+        },
+        {
+          "order": 10,
+          "phase": "Addons & Autoscaling",
+          "from": "karpenter",
+          "to": "eks_cp",
+          "label": "Pod Identity & node access entry",
+          "protocol": "iam",
+          "kind": "control"
+        },
+        {
+          "order": 11,
+          "phase": "Addons & Autoscaling",
+          "from": "karpenter",
+          "to": "node_groups",
+          "label": "Provision & drain EC2 capacity",
+          "protocol": "sqs",
+          "kind": "async"
+        }
+      ]
+    },
+    {
+      "type": "deployment",
+      "title": "AWS VPC Deployment Topology",
+      "nodes": [
+        {
+          "id": "ops_user",
+          "label": "kubectl / CI Runner",
+          "sublabel": "OIDC / Access Entry Auth",
+          "role": "client",
+          "icon": "aws:client",
+          "plane": "external"
+        },
+        {
+          "id": "aws_vpc",
+          "label": "Customer VPC Boundary",
+          "sublabel": "Multi-AZ Subnets & Routing",
+          "role": "vpc",
+          "icon": "aws_vpc",
+          "plane": "data",
+          "provenance": ["main.tf", "node_groups.tf"]
+        },
+        {
+          "id": "cp_zone",
+          "label": "Control Plane Subnets",
+          "sublabel": "EKS ENIs & Cluster SG",
+          "role": "subnet",
+          "icon": "aws:public_subnet",
+          "plane": "control",
+          "parent": "aws_vpc",
+          "network_zone": "public",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "eks_cluster_node",
+          "label": "EKS Control Plane",
+          "sublabel": "aws_eks_cluster.this",
+          "role": "control",
+          "icon": "aws_eks_cluster",
+          "plane": "control",
+          "parent": "cp_zone",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "cluster_sg_node",
+          "label": "Cluster Security Group",
+          "sublabel": "aws_security_group.cluster",
+          "role": "ingress",
+          "icon": "aws_security_group",
+          "plane": "edge",
+          "parent": "cp_zone",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "compute_zone",
+          "label": "Private Compute Subnets",
+          "sublabel": "Node SG & Launch Templates",
+          "role": "subnet",
+          "icon": "aws:private_subnet",
+          "plane": "data",
+          "parent": "aws_vpc",
+          "network_zone": "private",
+          "provenance": ["node_groups.tf", "modules/eks-managed-node-group/main.tf"]
+        },
+        {
+          "id": "dep_mng",
+          "label": "Managed Node Group",
+          "sublabel": "aws_eks_node_group.this",
+          "role": "worker",
+          "icon": "aws_eks_node_group",
+          "plane": "data",
+          "parent": "compute_zone",
+          "provenance": ["modules/eks-managed-node-group/main.tf"]
+        },
+        {
+          "id": "dep_smng",
+          "label": "Self-Managed ASG",
+          "sublabel": "aws_autoscaling_group.this",
+          "role": "worker",
+          "icon": "aws_autoscaling_group",
+          "plane": "data",
+          "parent": "compute_zone",
+          "provenance": ["modules/self-managed-node-group/main.tf"]
+        },
+        {
+          "id": "dep_fargate",
+          "label": "Fargate Pods",
+          "sublabel": "aws_eks_fargate_profile",
+          "role": "service",
+          "icon": "aws_eks_fargate_profile",
+          "plane": "data",
+          "parent": "compute_zone",
+          "provenance": ["modules/fargate-profile/main.tf"]
+        },
+        {
+          "id": "dep_karpenter",
+          "label": "Karpenter Queue & Rule",
+          "sublabel": "SQS & EventBridge Interruption",
+          "role": "queue",
+          "icon": "aws_sqs_queue",
+          "plane": "control",
+          "parent": "compute_zone",
+          "provenance": ["modules/karpenter/main.tf"]
+        },
+        {
+          "id": "dep_node_sg",
+          "label": "Node Security Group",
+          "sublabel": "aws_security_group.node",
+          "role": "gateway",
+          "icon": "aws_security_group",
+          "plane": "edge",
+          "parent": "compute_zone",
+          "provenance": ["node_groups.tf"]
+        },
+        {
+          "id": "dep_kms",
+          "label": "KMS Envelope Key",
+          "sublabel": "module.kms (etcd secrets)",
+          "role": "secret_store",
+          "icon": "aws_kms_key",
+          "plane": "state",
+          "provenance": ["main.tf"]
+        },
+        {
+          "id": "dep_cw",
+          "label": "CloudWatch Log Group",
+          "sublabel": "aws_cloudwatch_log_group",
+          "role": "observer",
+          "icon": "aws_cloudwatch_log_group",
+          "plane": "observability",
+          "provenance": ["main.tf"]
+        }
+      ],
+      "edges": [
+        {
+          "id": "ops_to_csg",
+          "source": "ops_user",
+          "target": "cluster_sg_node",
+          "label": "HTTPS :443",
+          "protocol": "tls",
+          "kind": "data"
+        },
+        {
+          "id": "csg_to_cluster",
+          "source": "cluster_sg_node",
+          "target": "eks_cluster_node",
+          "label": "API Ingress",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "id": "csg_to_nsg",
+          "source": "cluster_sg_node",
+          "target": "dep_node_sg",
+          "label": "Kubelet & Control",
+          "protocol": "tcp",
+          "kind": "control"
+        },
+        {
+          "id": "nsg_to_mng",
+          "source": "dep_node_sg",
+          "target": "dep_mng",
+          "label": "Allow Traffic",
+          "kind": "data"
+        },
+        {
+          "id": "nsg_to_smng",
+          "source": "dep_node_sg",
+          "target": "dep_smng",
+          "label": "Allow Traffic",
+          "kind": "data"
+        },
+        {
+          "id": "cluster_to_fargate",
+          "source": "eks_cluster_node",
+          "target": "dep_fargate",
+          "label": "Pod Execution",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "id": "karp_to_mng",
+          "source": "dep_karpenter",
+          "target": "dep_mng",
+          "label": "Drain Signal",
+          "protocol": "sqs",
+          "kind": "async"
+        },
+        {
+          "id": "cluster_to_kms_dep",
+          "source": "eks_cluster_node",
+          "target": "dep_kms",
+          "label": "Encrypt Secrets",
+          "protocol": "kms",
+          "kind": "config"
+        },
+        {
+          "id": "cluster_to_cw_dep",
+          "source": "eks_cluster_node",
+          "target": "dep_cw",
+          "label": "Audit Logs",
+          "protocol": "tls",
+          "kind": "observe"
+        }
+      ],
+      "steps": []
+    }
+  ]
+}

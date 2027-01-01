@@ -1,0 +1,14 @@
+{
+  // Root TypeScript configuration with JSONC comments and trailing commas
+  "compilerOptions": {
+    /* Target ES2022 */
+    "target": "ES2022",
+    "module": "NodeNext",
+    "rootDir": ".",
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "@acme/shared/*": ["packages/shared/src/*"], // alias mapping
+    },
+  },
+}

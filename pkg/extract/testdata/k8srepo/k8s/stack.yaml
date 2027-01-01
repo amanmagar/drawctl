@@ -1,0 +1,204 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ClusterSecretStore
+metadata:
+  name: vault-backend
+spec:
+  provider:
+    vault:
+      server: https://vault.internal:8200
+---
+apiVersion: external-secrets.io/v1beta1
+kind: SecretStore
+metadata:
+  name: aws-secrets
+  namespace: prod
+spec:
+  provider:
+    aws:
+      service: SecretsManager
+      region: us-east-1
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: ext-db-creds
+  namespace: prod
+spec:
+  secretStoreRef:
+    name: aws-secrets
+    kind: SecretStore
+  target:
+    name: db-creds
+  data:
+    - secretKey: username
+    - secretKey: password
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-creds
+  namespace: prod
+type: Opaque
+data:
+  username: YWRtaW4=
+stringData:
+  password: K8S_PLAINTEXT_FIXTURE_SECRET_VALUE
+  api_token: K8S_TOKEN_FIXTURE_SECRET_VALUE
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tls-cert
+  namespace: prod
+type: kubernetes.io/tls
+data:
+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0t
+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0t
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: prod
+data:
+  LOG_LEVEL: info
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+  namespace: prod
+spec:
+  template:
+    metadata:
+      labels:
+        app: api-gateway
+    spec:
+      containers:
+        - name: gateway
+          image: ghcr.io/acme/gateway:v1.2.0
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-creds
+                  key: password
+            - name: LOG_LEVEL
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: LOG_LEVEL
+          envFrom:
+            - secretRef:
+                name: api-env-secret
+            - configMapRef:
+                name: app-config
+      volumes:
+        - name: tls-vol
+          secret:
+            secretName: tls-cert
+        - name: cfg-vol
+          configMap:
+            name: app-config
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: event-store
+  namespace: prod
+spec:
+  template:
+    metadata:
+      labels:
+        app: event-store
+    spec:
+      containers:
+        - name: store
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: db-creds
+                  key: username
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: node-agent
+  namespace: prod
+spec:
+  template:
+    metadata:
+      labels:
+        app: node-agent
+    spec:
+      containers:
+        - name: agent
+          image: ghcr.io/acme/agent:v1.0.0
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migrate
+  namespace: prod
+spec:
+  template:
+    spec:
+      containers:
+        - name: migrate
+          image: ghcr.io/acme/migrate:v1.2.0
+          envFrom:
+            - secretRef:
+                name: db-creds
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly-cleanup
+  namespace: prod
+spec:
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: cleanup
+              image: ghcr.io/acme/cleanup:v1.2.0
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-gateway-svc
+  namespace: prod
+spec:
+  selector:
+    app: api-gateway
+  ports:
+    - port: 80
+      targetPort: 8080
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: public-ingress
+  namespace: prod
+spec:
+  tls:
+    - secretName: tls-cert
+  rules:
+    - host: api.example.com
+      http:
+        paths:
+          - path: /
+            backend:
+              service:
+                name: api-gateway-svc
+                port:
+                  number: 80

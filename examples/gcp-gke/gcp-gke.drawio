@@ -1,0 +1,774 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawctl" version="1.0">
+  <diagram id="context_1" name="System Context">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1260" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="gke_module" label="terraform-google-kubernetes-engine — Root IaC Module" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="terraform" data-model-id="gke_module" data-plane="control" data-provenance="[&#34;main.tf&#34;,&#34;cluster.tf&#34;,&#34;firewall.tf&#34;,&#34;networks.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="boundary" data-source-label="terraform-google-kubernetes-engine — Root IaC Module">
+          <mxCell style="shape=label;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzdCNDJCQyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlnb24gcG9pbnRzPSIxMywxMiAyNSwxOSAyNSwzMyAxMywyNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIi8+PHBvbHlnb24gcG9pbnRzPSIyNywyMCAzOSwyNyAzOSw0MSAyNywzNCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIi8+PHBvbHlnb24gcG9pbnRzPSIyNywzNiAzOSw0MyAzOSw1MSAyNyw0NCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiBvcGFjaXR5PSIwLjg1Ii8+PHBvbHlnb24gcG9pbnRzPSI0MSwyMCA1MSwxNCA1MSwyOCA0MSwzNCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiBvcGFjaXR5PSIwLjg1Ii8+PC9nPjwvc3ZnPg==;imageWidth=22;imageHeight=22;imageAlign=left;imageVerticalAlign=top;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=32;spacingTop=4;fontSize=12;fontStyle=1;rounded=1;arcSize=4;strokeColor=#7B42BC;fillColor=#F5F0FA;fontColor=#5B2E91;dashed=0;" vertex="1" parent="1">
+            <mxGeometry x="290" y="240" width="680" height="350" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="platform_eng" label="&lt;b&gt;Platform Engineer&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Terraform CLI / Cloud Build&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:client" data-model-id="platform_eng" data-plane="external" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="client" data-source-label="&lt;b&gt;Platform Engineer&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Terraform CLI / Cloud Build&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzIzMkYzRSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMzAiIGN5PSIyMiIgcj0iOCIvPjxwYXRoIGQ9Ik0xNSw0NyBDMTYsMzUgNDQsMzUgNDUsNDciLz48L2c+PC9zdmc+;" vertex="1" parent="1">
+            <mxGeometry x="600" y="40" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="cluster_core" label="&lt;b&gt;GKE Cluster Core&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Standard, Private &amp;amp; Autopilot&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:gke" data-model-id="cluster_core" data-plane="control" data-provenance="[&#34;cluster.tf&#34;,&#34;modules/private-cluster/cluster.tf&#34;,&#34;modules/beta-autopilot-private-cluster/cluster.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="control" data-source-label="&lt;b&gt;GKE Cluster Core&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Standard, Private &amp;amp; Autopilot&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzQyODVGNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlnb24gcG9pbnRzPSIzMCwxMSA0NiwyMCA0Niw0MCAzMCw0OSAxNCw0MCAxNCwyMCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0ibm9uZSIvPjxsaW5lIHgxPSIzMCIgeTE9IjExIiB4Mj0iMzAiIHkyPSIyNCIvPjxsaW5lIHgxPSI0NiIgeTE9IjIwIiB4Mj0iMzUiIHkyPSIyNyIvPjxsaW5lIHgxPSI0NiIgeTE9IjQwIiB4Mj0iMzUiIHkyPSIzMyIvPjxsaW5lIHgxPSIzMCIgeTE9IjQ5IiB4Mj0iMzAiIHkyPSIzNiIvPjxsaW5lIHgxPSIxNCIgeTE9IjQwIiB4Mj0iMjUiIHkyPSIzMyIvPjxsaW5lIHgxPSIxNCIgeTE9IjIwIiB4Mj0iMjUiIHkyPSIyNyIvPjwvZz48L3N2Zz4=;" vertex="1" parent="gke_module">
+            <mxGeometry x="120" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="node_pools" label="&lt;b&gt;Node Pools &amp;amp; Addons&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;gke-node-pool, DNS &amp;amp; ip-masq&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:node_pool" data-model-id="node_pools" data-plane="data" data-provenance="[&#34;modules/gke-node-pool/main.tf&#34;,&#34;dns.tf&#34;,&#34;masq.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="worker" data-source-label="&lt;b&gt;Node Pools &amp;amp; Addons&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;gke-node-pool, DNS &amp;amp; ip-masq&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzQyODVGNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSIyIi8+PHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIxIi8+PGxpbmUgeDE9IjI0IiB5MT0iMTEiIHgyPSIyNCIgeTI9IjE4Ii8+PGxpbmUgeDE9IjMwIiB5MT0iMTEiIHgyPSIzMCIgeTI9IjE4Ii8+PGxpbmUgeDE9IjM2IiB5MT0iMTEiIHgyPSIzNiIgeTI9IjE4Ii8+PGxpbmUgeDE9IjI0IiB5MT0iNDIiIHgyPSIyNCIgeTI9IjQ5Ii8+PGxpbmUgeDE9IjMwIiB5MT0iNDIiIHgyPSIzMCIgeTI9IjQ5Ii8+PGxpbmUgeDE9IjM2IiB5MT0iNDIiIHgyPSIzNiIgeTI9IjQ5Ii8+PGxpbmUgeDE9IjExIiB5MT0iMjQiIHgyPSIxOCIgeTI9IjI0Ii8+PGxpbmUgeDE9IjExIiB5MT0iMzAiIHgyPSIxOCIgeTI9IjMwIi8+PGxpbmUgeDE9IjExIiB5MT0iMzYiIHgyPSIxOCIgeTI9IjM2Ii8+PGxpbmUgeDE9IjQyIiB5MT0iMjQiIHgyPSI0OSIgeTI9IjI0Ii8+PGxpbmUgeDE9IjQyIiB5MT0iMzAiIHgyPSI0OSIgeTI9IjMwIi8+PGxpbmUgeDE9IjQyIiB5MT0iMzYiIHgyPSI0OSIgeTI9IjM2Ii8+PC9nPjwvc3ZnPg==;" vertex="1" parent="gke_module">
+            <mxGeometry x="510" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="wi_binauth_fleet" label="&lt;b&gt;Identity, Fleet &amp;amp; BinAuthZ&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Workload Identity &amp;amp; Attestors&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:fleet" data-model-id="wi_binauth_fleet" data-plane="control" data-provenance="[&#34;modules/workload-identity/main.tf&#34;,&#34;modules/fleet-membership/membership.tf&#34;,&#34;modules/binary-authorization/main.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="controller" data-source-label="&lt;b&gt;Identity, Fleet &amp;amp; BinAuthZ&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Workload Identity &amp;amp; Attestors&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzQyODVGNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlnb24gcG9pbnRzPSIzMCwxMSA0NiwyMCA0Niw0MCAzMCw0OSAxNCw0MCAxNCwyMCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0ibm9uZSIvPjxsaW5lIHgxPSIzMCIgeTE9IjExIiB4Mj0iMzAiIHkyPSIyNCIvPjxsaW5lIHgxPSI0NiIgeTE9IjIwIiB4Mj0iMzUiIHkyPSIyNyIvPjxsaW5lIHgxPSI0NiIgeTE9IjQwIiB4Mj0iMzUiIHkyPSIzMyIvPjxsaW5lIHgxPSIzMCIgeTE9IjQ5IiB4Mj0iMzAiIHkyPSIzNiIvPjxsaW5lIHgxPSIxNCIgeTE9IjQwIiB4Mj0iMjUiIHkyPSIzMyIvPjxsaW5lIHgxPSIxNCIgeTE9IjIwIiB4Mj0iMjUiIHkyPSIyNyIvPjwvZz48L3N2Zz4=;" vertex="1" parent="gke_module">
+            <mxGeometry x="310" y="220" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="gcp_gke_api" label="&lt;b&gt;Google Kubernetes Engine&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Control Plane &amp;amp; Fleet API&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:gke" data-model-id="gcp_gke_api" data-plane="external" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="external_system" data-source-label="&lt;b&gt;Google Kubernetes Engine&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Control Plane &amp;amp; Fleet API&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzQyODVGNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlnb24gcG9pbnRzPSIzMCwxMSA0NiwyMCA0Niw0MCAzMCw0OSAxNCw0MCAxNCwyMCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0ibm9uZSIvPjxsaW5lIHgxPSIzMCIgeTE9IjExIiB4Mj0iMzAiIHkyPSIyNCIvPjxsaW5lIHgxPSI0NiIgeTE9IjIwIiB4Mj0iMzUiIHkyPSIyNyIvPjxsaW5lIHgxPSI0NiIgeTE9IjQwIiB4Mj0iMzUiIHkyPSIzMyIvPjxsaW5lIHgxPSIzMCIgeTE9IjQ5IiB4Mj0iMzAiIHkyPSIzNiIvPjxsaW5lIHgxPSIxNCIgeTE9IjQwIiB4Mj0iMjUiIHkyPSIzMyIvPjxsaW5lIHgxPSIxNCIgeTE9IjIwIiB4Mj0iMjUiIHkyPSIyNyIvPjwvZz48L3N2Zz4=;" vertex="1" parent="1">
+            <mxGeometry x="120" y="690" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="gcp_vpc_api" label="&lt;b&gt;GCP VPC &amp;amp; Firewall&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Subnetworks &amp;amp; Secondary Ranges&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:vpc" data-model-id="gcp_vpc_api" data-plane="external" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="external_system" data-source-label="&lt;b&gt;GCP VPC &amp;amp; Firewall&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Subnetworks &amp;amp; Secondary Ranges&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzM0QTg1MyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE4LDQwIEw0Myw0MCBDNDgsNDAgNTAsMzQgNDYsMzAgQzQ2LDIyIDM3LDE5IDMyLDIzIEMyOCwxNiAxNywxOCAxNywyNyBDMTEsMjkgMTIsNDAgMTgsNDAgWiIvPjxsaW5lIHgxPSIyNSIgeTE9IjQ1IiB4Mj0iMzUiIHkyPSI0NSIvPjwvZz48L3N2Zz4=;" vertex="1" parent="1">
+            <mxGeometry x="430" y="690" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="gcp_iam_kms" label="&lt;b&gt;Cloud IAM &amp;amp; KMS&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Service Accounts &amp;amp; Crypto Keys&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:kms" data-model-id="gcp_iam_kms" data-plane="external" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="kms" data-source-label="&lt;b&gt;Cloud IAM &amp;amp; KMS&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Service Accounts &amp;amp; Crypto Keys&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iI0VBNDMzNSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMjIiIGN5PSIzMCIgcj0iOCIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iMzAiIHI9IjIuNSIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIi8+PGxpbmUgeDE9IjMwIiB5MT0iMzAiIHgyPSI0OSIgeTI9IjMwIi8+PGxpbmUgeDE9IjQxIiB5MT0iMzAiIHgyPSI0MSIgeTI9IjM4Ii8+PGxpbmUgeDE9IjQ3IiB5MT0iMzAiIHgyPSI0NyIgeTI9IjM2Ii8+PC9nPjwvc3ZnPg==;" vertex="1" parent="1">
+            <mxGeometry x="750" y="690" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="gcp_ops" label="&lt;b&gt;Cloud Logging &amp;amp; Monitoring&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Cluster Telemetry &amp;amp; Audit&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:logs" data-model-id="gcp_ops" data-plane="external" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="observer" data-source-label="&lt;b&gt;Cloud Logging &amp;amp; Monitoring&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Cluster Telemetry &amp;amp; Audit&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iI0YyOTkwMCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTIiIHk9IjEzIiB3aWR0aD0iMzYiIGhlaWdodD0iMzQiIHJ4PSIzIi8+PHBvbHlsaW5lIHBvaW50cz0iMTcsMzIgMjQsMzIgMjgsMjIgMzMsMzggMzcsMjkgNDMsMjkiLz48bGluZSB4MT0iMTciIHkxPSI0MSIgeDI9IjMwIiB5Mj0iNDEiLz48L2c+PC9zdmc+;" vertex="1" parent="1">
+            <mxGeometry x="1070" y="690" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="eng_to_cluster" label="terraform apply (hcl)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="control" data-model-id="eng_to_cluster" data-protocol="hcl" data-source-label="terraform apply (hcl)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="platform_eng" target="cluster_core">
+            <mxGeometry x="0.421" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="440" y="70"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="cluster_to_nodes" label="Pool Config &amp; CA" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="config" data-model-id="cluster_to_nodes" data-source-label="Pool Config &amp; CA">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.167;exitDx=0;exitDy=0;entryX=0;entryY=0.333;entryDx=0;entryDy=0;" edge="1" parent="1" source="cluster_core" target="node_pools">
+            <mxGeometry x="-0.471" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="640" y="300"/>
+                <mxPoint x="640" y="310"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="cluster_to_wi" label="OIDC &amp; Fleet Reg" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="control" data-model-id="cluster_to_wi" data-source-label="OIDC &amp; Fleet Reg">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cluster_core" target="wi_binauth_fleet">
+            <mxGeometry x="0.533" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="630" y="320"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="cluster_to_gke" label="Create Cluster (https)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="control" data-model-id="cluster_to_gke" data-protocol="https" data-source-label="Create Cluster (https)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cluster_core" target="gcp_gke_api">
+            <mxGeometry x="0.429" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="150" y="320"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="nodes_to_vpc" label="Subnets &amp; FW (https)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="data" data-model-id="nodes_to_vpc" data-protocol="https" data-source-label="Subnets &amp; FW (https)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0;exitY=0.667;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_pools" target="gcp_vpc_api">
+            <mxGeometry x="-0.686" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="570" y="330"/>
+                <mxPoint x="570" y="500"/>
+                <mxPoint x="460" y="500"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="wi_to_iam" label="IAM &amp; KMS Keys" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="config" data-model-id="wi_to_iam" data-protocol="iam" data-source-label="IAM &amp; KMS Keys">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="wi_binauth_fleet" target="gcp_iam_kms">
+            <mxGeometry x="0.5" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="780" y="490"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="cluster_to_ops" label="Logs &amp; Metrics (tls)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="observe" data-model-id="cluster_to_ops" data-protocol="tls" data-source-label="Logs &amp; Metrics (tls)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d6b656;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.833;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cluster_core" target="gcp_ops">
+            <mxGeometry x="0.224" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="710" y="340"/>
+                <mxPoint x="710" y="500"/>
+                <mxPoint x="1100" y="500"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="legend_box" value="Legend" style="swimlane;fontStyle=1;startSize=24;fillColor=#ffffff;strokeColor=#999999;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="840" width="600" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_boundary" value="Boundary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7B42BC;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_client" value="Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_control" value="Control" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_controller" value="Controller" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="430" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_external_system" value="External System" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_kms" value="KMS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EA4335;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_observer" value="Observer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F29900;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_worker" value="Worker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="430" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="containers_2" name="GKE Module &amp; Resource Planes">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1470" pageHeight="1340" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="swimlane_edge" label="Edge / Ingress" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-model-id="swimlane_edge" data-plane="edge" data-provenance="[&#34;dns.tf&#34;,&#34;firewall.tf&#34;,&#34;masq.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="swimlane" data-source-label="Edge / Ingress">
+          <mxCell style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=8;pointerEvents=0;fillColor=#f8f9fa;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="470" y="230" width="540" height="180" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="swimlane_control" label="Control Plane" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-model-id="swimlane_control" data-plane="control" data-provenance="[&#34;cluster.tf&#34;,&#34;modules/fleet-membership/membership.tf&#34;,&#34;modules/workload-identity/main.tf&#34;,&#34;sa.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="swimlane" data-source-label="Control Plane">
+          <mxCell style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=8;pointerEvents=0;fillColor=#f8f9fa;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="500" width="650" height="350" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="swimlane_data" label="Data Plane" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-model-id="swimlane_data" data-plane="data" data-provenance="[&#34;cluster.tf&#34;,&#34;modules/gke-node-pool/main.tf&#34;,&#34;modules/workload-identity/main.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="swimlane" data-source-label="Data Plane">
+          <mxCell style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=8;pointerEvents=0;fillColor=#f8f9fa;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="830" y="500" width="600" height="180" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="swimlane_state" label="State / Origins" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-model-id="swimlane_state" data-plane="state" data-provenance="[&#34;modules/binary-authorization/main.tf&#34;,&#34;networks.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="swimlane" data-source-label="State / Origins">
+          <mxCell style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=8;pointerEvents=0;fillColor=#f8f9fa;strokeColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="290" y="940" width="520" height="180" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="swimlane_observability" label="Observability" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-model-id="swimlane_observability" data-plane="observability" data-provenance="[&#34;cluster.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="swimlane" data-source-label="Observability">
+          <mxCell style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=8;pointerEvents=0;fillColor=#f8f9fa;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="900" y="940" width="280" height="180" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="tf_caller" label="&lt;b&gt;Terraform Caller&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Root &amp;amp; Submodule Inputs&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="terraform" data-model-id="tf_caller" data-plane="external" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="client" data-source-label="&lt;b&gt;Terraform Caller&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Root &amp;amp; Submodule Inputs&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzdCNDJCQyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlnb24gcG9pbnRzPSIxMywxMiAyNSwxOSAyNSwzMyAxMywyNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIi8+PHBvbHlnb24gcG9pbnRzPSIyNywyMCAzOSwyNyAzOSw0MSAyNywzNCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIi8+PHBvbHlnb24gcG9pbnRzPSIyNywzNiAzOSw0MyAzOSw1MSAyNyw0NCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiBvcGFjaXR5PSIwLjg1Ii8+PHBvbHlnb24gcG9pbnRzPSI0MSwyMCA1MSwxNCA1MSwyOCA0MSwzNCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiBvcGFjaXR5PSIwLjg1Ii8+PC9nPjwvc3ZnPg==;" vertex="1" parent="1">
+            <mxGeometry x="710" y="40" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="fw_rules" label="&lt;b&gt;VPC Firewall Rules&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_compute_firewall&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:firewall" data-model-id="fw_rules" data-plane="edge" data-provenance="[&#34;firewall.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="ingress" data-source-label="&lt;b&gt;VPC Firewall Rules&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_compute_firewall&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iI0VBNDMzNSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMwLDEwIEw0NiwxNiBMNDYsMzAgQzQ2LDQwIDM5LDQ2IDMwLDUwIEMyMSw0NiAxNCw0MCAxNCwzMCBMMTQsMTYgWiIvPjxyZWN0IHg9IjI0IiB5PSIyOSIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMS41Ii8+PHBhdGggZD0iTTI2LDI5IEwyNiwyNSBDMjYsMjIgMzQsMjIgMzQsMjUgTDM0LDI5Ii8+PC9nPjwvc3ZnPg==;" vertex="1" parent="swimlane_edge">
+            <mxGeometry x="100" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dns_masq" label="&lt;b&gt;kube-dns &amp;amp; ip-masq&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;kubernetes_config_map_v1&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="k8s:cm" data-model-id="dns_masq" data-plane="edge" data-provenance="[&#34;dns.tf&#34;,&#34;masq.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="gateway" data-source-label="&lt;b&gt;kube-dns &amp;amp; ip-masq&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;kubernetes_config_map_v1&lt;/font&gt;">
+          <mxCell style="aspect=fixed;sketch=0;html=1;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#326CE5;strokeColor=#ffffff;fontColor=#1f2328;fontSize=11;labelBackgroundColor=#ffffff;spacingTop=4;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=cm;" vertex="1" parent="swimlane_edge">
+            <mxGeometry x="380" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="gke_cp" label="&lt;b&gt;GKE Control Plane&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_container_cluster&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:gke" data-model-id="gke_cp" data-plane="control" data-provenance="[&#34;cluster.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="control" data-source-label="&lt;b&gt;GKE Control Plane&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_container_cluster&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzQyODVGNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlnb24gcG9pbnRzPSIzMCwxMSA0NiwyMCA0Niw0MCAzMCw0OSAxNCw0MCAxNCwyMCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0ibm9uZSIvPjxsaW5lIHgxPSIzMCIgeTE9IjExIiB4Mj0iMzAiIHkyPSIyNCIvPjxsaW5lIHgxPSI0NiIgeTE9IjIwIiB4Mj0iMzUiIHkyPSIyNyIvPjxsaW5lIHgxPSI0NiIgeTE9IjQwIiB4Mj0iMzUiIHkyPSIzMyIvPjxsaW5lIHgxPSIzMCIgeTE9IjQ5IiB4Mj0iMzAiIHkyPSIzNiIvPjxsaW5lIHgxPSIxNCIgeTE9IjQwIiB4Mj0iMjUiIHkyPSIzMyIvPjxsaW5lIHgxPSIxNCIgeTE9IjIwIiB4Mj0iMjUiIHkyPSIyNyIvPjwvZz48L3N2Zz4=;" vertex="1" parent="swimlane_control">
+            <mxGeometry x="100" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="fleet_reg" label="&lt;b&gt;Fleet Membership&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_gke_hub_membership&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:fleet" data-model-id="fleet_reg" data-plane="control" data-provenance="[&#34;modules/fleet-membership/membership.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="controller" data-source-label="&lt;b&gt;Fleet Membership&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_gke_hub_membership&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzQyODVGNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlnb24gcG9pbnRzPSIzMCwxMSA0NiwyMCA0Niw0MCAzMCw0OSAxNCw0MCAxNCwyMCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0ibm9uZSIvPjxsaW5lIHgxPSIzMCIgeTE9IjExIiB4Mj0iMzAiIHkyPSIyNCIvPjxsaW5lIHgxPSI0NiIgeTE9IjIwIiB4Mj0iMzUiIHkyPSIyNyIvPjxsaW5lIHgxPSI0NiIgeTE9IjQwIiB4Mj0iMzUiIHkyPSIzMyIvPjxsaW5lIHgxPSIzMCIgeTE9IjQ5IiB4Mj0iMzAiIHkyPSIzNiIvPjxsaW5lIHgxPSIxNCIgeTE9IjQwIiB4Mj0iMjUiIHkyPSIzMyIvPjxsaW5lIHgxPSIxNCIgeTE9IjIwIiB4Mj0iMjUiIHkyPSIyNyIvPjwvZz48L3N2Zz4=;" vertex="1" parent="swimlane_control">
+            <mxGeometry x="490" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="workload_id" label="&lt;b&gt;Workload Identity &amp;amp; SA&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_service_account&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:iam" data-model-id="workload_id" data-plane="control" data-provenance="[&#34;sa.tf&#34;,&#34;modules/workload-identity/main.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="controller" data-source-label="&lt;b&gt;Workload Identity &amp;amp; SA&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_service_account&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iI0VBNDMzNSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMwLDEwIEw0NiwxNiBMNDYsMzAgQzQ2LDQwIDM5LDQ2IDMwLDUwIEMyMSw0NiAxNCw0MCAxNCwzMCBMMTQsMTYgWiIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMjUiIHI9IjQuNSIvPjxwYXRoIGQ9Ik0yMSwzOSBDMjIsMzMgMzgsMzMgMzksMzkiLz48L2c+PC9zdmc+;" vertex="1" parent="swimlane_control">
+            <mxGeometry x="100" y="220" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="pool_mgr" label="&lt;b&gt;GKE Node Pools&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_container_node_pool&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:node_pool" data-model-id="pool_mgr" data-plane="data" data-provenance="[&#34;cluster.tf&#34;,&#34;modules/gke-node-pool/main.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="worker" data-source-label="&lt;b&gt;GKE Node Pools&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_container_node_pool&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzQyODVGNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSIyIi8+PHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIxIi8+PGxpbmUgeDE9IjI0IiB5MT0iMTEiIHgyPSIyNCIgeTI9IjE4Ii8+PGxpbmUgeDE9IjMwIiB5MT0iMTEiIHgyPSIzMCIgeTI9IjE4Ii8+PGxpbmUgeDE9IjM2IiB5MT0iMTEiIHgyPSIzNiIgeTI9IjE4Ii8+PGxpbmUgeDE9IjI0IiB5MT0iNDIiIHgyPSIyNCIgeTI9IjQ5Ii8+PGxpbmUgeDE9IjMwIiB5MT0iNDIiIHgyPSIzMCIgeTI9IjQ5Ii8+PGxpbmUgeDE9IjM2IiB5MT0iNDIiIHgyPSIzNiIgeTI9IjQ5Ii8+PGxpbmUgeDE9IjExIiB5MT0iMjQiIHgyPSIxOCIgeTI9IjI0Ii8+PGxpbmUgeDE9IjExIiB5MT0iMzAiIHgyPSIxOCIgeTI9IjMwIi8+PGxpbmUgeDE9IjExIiB5MT0iMzYiIHgyPSIxOCIgeTI9IjM2Ii8+PGxpbmUgeDE9IjQyIiB5MT0iMjQiIHgyPSI0OSIgeTI9IjI0Ii8+PGxpbmUgeDE9IjQyIiB5MT0iMzAiIHgyPSI0OSIgeTI9IjMwIi8+PGxpbmUgeDE9IjQyIiB5MT0iMzYiIHgyPSI0OSIgeTI9IjM2Ii8+PC9nPjwvc3ZnPg==;" vertex="1" parent="swimlane_data">
+            <mxGeometry x="110" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="ksa_pods" label="&lt;b&gt;K8s Service Accounts&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;kubernetes_service_account_v1&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="k8s:sa" data-model-id="ksa_pods" data-plane="data" data-provenance="[&#34;modules/workload-identity/main.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="service" data-source-label="&lt;b&gt;K8s Service Accounts&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;kubernetes_service_account_v1&lt;/font&gt;">
+          <mxCell style="aspect=fixed;sketch=0;html=1;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#326CE5;strokeColor=#ffffff;fontColor=#1f2328;fontSize=11;labelBackgroundColor=#ffffff;spacingTop=4;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=sa;" vertex="1" parent="swimlane_data">
+            <mxGeometry x="420" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="kms_binauth" label="&lt;b&gt;BinAuthZ KMS Key&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_kms_crypto_key&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:kms" data-model-id="kms_binauth" data-plane="state" data-provenance="[&#34;modules/binary-authorization/main.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="secret_store" data-source-label="&lt;b&gt;BinAuthZ KMS Key&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_kms_crypto_key&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iI0VBNDMzNSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMjIiIGN5PSIzMCIgcj0iOCIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iMzAiIHI9IjIuNSIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIi8+PGxpbmUgeDE9IjMwIiB5MT0iMzAiIHgyPSI0OSIgeTI9IjMwIi8+PGxpbmUgeDE9IjQxIiB5MT0iMzAiIHgyPSI0MSIgeTI9IjM4Ii8+PGxpbmUgeDE9IjQ3IiB5MT0iMzAiIHgyPSI0NyIgeTI9IjM2Ii8+PC9nPjwvc3ZnPg==;" vertex="1" parent="swimlane_state">
+            <mxGeometry x="90" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="subnet_data" label="&lt;b&gt;VPC Subnetworks&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_compute_subnetwork&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:subnet" data-model-id="subnet_data" data-plane="state" data-provenance="[&#34;networks.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="store" data-source-label="&lt;b&gt;VPC Subnetworks&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_compute_subnetwork&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzFFOEUzRSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTciIHk9IjI3IiB3aWR0aD0iMjYiIGhlaWdodD0iMjAiIHJ4PSIzIi8+PHBhdGggZD0iTTIyLDI3IEwyMiwyMCBDMjIsMTMgMzgsMTMgMzgsMjAgTDM4LDI3Ii8+PGNpcmNsZSBjeD0iMzAiIGN5PSIzNyIgcj0iMi41IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9Im5vbmUiLz48L2c+PC9zdmc+;" vertex="1" parent="swimlane_state">
+            <mxGeometry x="360" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="cloud_obs" label="&lt;b&gt;Cloud Logging &amp;amp; Metrics&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;GKE Operations Suite&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:logs" data-model-id="cloud_obs" data-plane="observability" data-provenance="[&#34;cluster.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="observer" data-source-label="&lt;b&gt;Cloud Logging &amp;amp; Metrics&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;GKE Operations Suite&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iI0YyOTkwMCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTIiIHk9IjEzIiB3aWR0aD0iMzYiIGhlaWdodD0iMzQiIHJ4PSIzIi8+PHBvbHlsaW5lIHBvaW50cz0iMTcsMzIgMjQsMzIgMjgsMjIgMzMsMzggMzcsMjkgNDMsMjkiLz48bGluZSB4MT0iMTciIHkxPSI0MSIgeDI9IjMwIiB5Mj0iNDEiLz48L2c+PC9zdmc+;" vertex="1" parent="swimlane_observability">
+            <mxGeometry x="110" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="tf_to_fw" label="Configure Rules (hcl)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="control" data-model-id="tf_to_fw" data-protocol="hcl" data-source-label="Configure Rules (hcl)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tf_caller" target="fw_rules">
+            <mxGeometry x="0.375" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="600" y="70"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="fw_to_cp" label="Restrict Ingress (tcp)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="config" data-model-id="fw_to_cp" data-protocol="tcp" data-source-label="Restrict Ingress (tcp)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="fw_rules" target="gke_cp">
+            <mxGeometry x="-0.375" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="170" y="310"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="dns_to_pool" label="DNS &amp; NAT Config" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="config" data-model-id="dns_to_pool" data-source-label="DNS &amp; NAT Config">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dns_masq" target="pool_mgr">
+            <mxGeometry x="0.176" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="990" y="310"/>
+                <mxPoint x="990" y="530"/>
+                <mxPoint x="970" y="530"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="cp_to_fleet" label="Register Cluster (https)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="control" data-model-id="cp_to_fleet" data-protocol="https" data-source-label="Register Cluster (https)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.167;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="gke_cp" target="fleet_reg">
+            <mxGeometry x="-0.429" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="370" y="560"/>
+                <mxPoint x="370" y="580"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="cp_to_wi" label="OIDC Binding (iam)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="config" data-model-id="cp_to_wi" data-protocol="iam" data-source-label="OIDC Binding (iam)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.333;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="gke_cp" target="workload_id">
+            <mxGeometry x="0.529" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="280" y="580"/>
+                <mxPoint x="280" y="700"/>
+                <mxPoint x="160" y="700"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="cp_to_pool" label="Manage Nodes (https)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="data" data-model-id="cp_to_pool" data-protocol="https" data-source-label="Manage Nodes (https)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.333;exitDx=0;exitDy=0;entryX=0;entryY=0.333;entryDx=0;entryDy=0;" edge="1" parent="1" source="gke_cp" target="pool_mgr">
+            <mxGeometry x="0.439" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="220" y="570"/>
+                <mxPoint x="220" y="530"/>
+                <mxPoint x="920" y="530"/>
+                <mxPoint x="920" y="570"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="wi_to_ksa" label="Impersonate GSA (oidc)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="config" data-model-id="wi_to_ksa" data-protocol="oidc" data-source-label="Impersonate GSA (oidc)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.667;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="workload_id" target="ksa_pods">
+            <mxGeometry x="-0.124" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="180" y="670"/>
+                <mxPoint x="1140" y="670"/>
+                <mxPoint x="1140" y="580"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="cp_to_kms" label="Attest &amp; Sign (kms)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="config" data-model-id="cp_to_kms" data-protocol="kms" data-source-label="Attest &amp; Sign (kms)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.667;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="gke_cp" target="kms_binauth">
+            <mxGeometry x="0.344" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="410" y="590"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="pool_to_subnet" label="Attach Pod Ranges" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="data" data-model-id="pool_to_subnet" data-source-label="Attach Pod Ranges">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0;exitY=0.667;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="pool_mgr" target="subnet_data">
+            <mxGeometry x="-0.606" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="700" y="590"/>
+                <mxPoint x="700" y="970"/>
+                <mxPoint x="680" y="970"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="cp_to_obs" label="Export Telemetry (tls)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="observe" data-model-id="cp_to_obs" data-protocol="tls" data-source-label="Export Telemetry (tls)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d6b656;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.833;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="gke_cp" target="cloud_obs">
+            <mxGeometry x="-0.333" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="450" y="600"/>
+                <mxPoint x="450" y="920"/>
+                <mxPoint x="1040" y="920"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="legend_box" value="Legend" style="swimlane;fontStyle=1;startSize=24;fillColor=#ffffff;strokeColor=#999999;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1170" width="600" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_client" value="Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7B42BC;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_control" value="Control" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_controller" value="Controller" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_gateway" value="Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#326CE5;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="430" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_ingress" value="Ingress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EA4335;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_observer" value="Observer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F29900;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_secret_store" value="Secret Store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EA4335;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_service" value="Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#326CE5;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="430" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_store" value="Store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="90" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_worker" value="Worker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="90" width="120" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="sequence_3" name="GKE Provisioning Lifecycle">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1660" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="phase_1" value="Identity &amp; Network" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#dee2e6;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="130" width="1600" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="phase_2" value="Cluster Control Plane" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#dee2e6;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="290" width="1600" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="phase_3" value="Compute &amp; Addons" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#dee2e6;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="510" width="1600" height="260" as="geometry"/>
+        </mxCell>
+        <object id="tf_cli" label="Terraform&#xA;Root Module" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-model-id="tf_cli" data-plane="external" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="client" data-source-label="Terraform&#xA;Root Module">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+            <mxGeometry x="40" y="40" width="160" height="750" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="iam_sa" label="IAM &amp; KMS&#xA;sa.tf &amp; BinAuthZ" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-model-id="iam_sa" data-plane="state" data-provenance="[&#34;sa.tf&#34;,&#34;modules/binary-authorization/main.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="secret_store" data-source-label="IAM &amp; KMS&#xA;sa.tf &amp; BinAuthZ">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#d79b00;" vertex="1" parent="1">
+            <mxGeometry x="320" y="40" width="160" height="750" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="gke_cluster" label="GKE Cluster&#xA;google_container_cluster" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-model-id="gke_cluster" data-plane="control" data-provenance="[&#34;cluster.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="control" data-source-label="GKE Cluster&#xA;google_container_cluster">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+            <mxGeometry x="600" y="40" width="160" height="750" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="vpc_fw" label="VPC Firewall&#xA;firewall.tf &amp; networks.tf" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-model-id="vpc_fw" data-plane="edge" data-provenance="[&#34;firewall.tf&#34;,&#34;networks.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="ingress" data-source-label="VPC Firewall&#xA;firewall.tf &amp; networks.tf">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+            <mxGeometry x="880" y="40" width="160" height="750" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="node_pool" label="Node Pools&#xA;google_container_node_pool" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-model-id="node_pool" data-plane="data" data-provenance="[&#34;cluster.tf&#34;,&#34;modules/gke-node-pool/main.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="worker" data-source-label="Node Pools&#xA;google_container_node_pool">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+            <mxGeometry x="1160" y="40" width="160" height="750" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="k8s_cfg" label="K8s Addons&#xA;dns.tf &amp; workload-identity" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-model-id="k8s_cfg" data-plane="data" data-provenance="[&#34;dns.tf&#34;,&#34;masq.tf&#34;,&#34;modules/workload-identity/main.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="service" data-source-label="K8s Addons&#xA;dns.tf &amp; workload-identity">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#82b366;" vertex="1" parent="1">
+            <mxGeometry x="1440" y="40" width="160" height="750" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="tf_cli_act_1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="110" y="170" width="20" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="iam_sa_act_2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="390" y="170" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="vpc_fw_act_3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="950" y="230" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="gke_cluster_act_4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="670" y="330" width="20" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="tf_cli_act_5" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="110" y="330" width="20" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="iam_sa_act_6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="390" y="390" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="tf_cli_act_7" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="110" y="550" width="20" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="gke_cluster_act_8" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="670" y="610" width="20" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="node_pool_act_9" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="550" width="20" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="k8s_cfg_act_10" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="670" width="20" height="80" as="geometry"/>
+        </mxCell>
+        <object id="step_1" label="Create node GSA &amp; IAM bindings" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="control" data-model-id="step_1" data-protocol="iam" data-source-label="Create node GSA &amp; IAM bindings">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.1867;exitDx=0;exitDy=0;entryX=0.5;entryY=0.1867;entryDx=0;entryDy=0;" edge="1" parent="1" source="tf_cli" target="iam_sa">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="120" y="180"/>
+                <mxPoint x="400" y="180"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_2" label="Read subnetworks &amp; create FW rules (https)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="config" data-model-id="step_2" data-protocol="https" data-source-label="Read subnetworks &amp; create FW rules (https)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.2667;exitDx=0;exitDy=0;entryX=0.5;entryY=0.2667;entryDx=0;entryDy=0;" edge="1" parent="1" source="tf_cli" target="vpc_fw">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="120" y="240"/>
+                <mxPoint x="960" y="240"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_3" label="Provision google_container_cluster (https)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="sync" data-model-id="step_3" data-protocol="https" data-source-label="Provision google_container_cluster (https)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.4;exitDx=0;exitDy=0;entryX=0.5;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="tf_cli" target="gke_cluster">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="120" y="340"/>
+                <mxPoint x="680" y="340"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_4" label="Enable BinAuthZ &amp; Workload Identity (kms)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="config" data-model-id="step_4" data-protocol="kms" data-source-label="Enable BinAuthZ &amp; Workload Identity (kms)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.48;exitDx=0;exitDy=0;entryX=0.5;entryY=0.48;entryDx=0;entryDy=0;" edge="1" parent="1" source="gke_cluster" target="iam_sa">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="680" y="400"/>
+                <mxPoint x="400" y="400"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_5" label="Endpoint, CA &amp; fleet metadata" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="return" data-model-id="step_5" data-source-label="Endpoint, CA &amp; fleet metadata">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#333333;strokeWidth=1.5;endArrow=open;endFill=0;endSize=7;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.56;exitDx=0;exitDy=0;entryX=0.5;entryY=0.56;entryDx=0;entryDy=0;" edge="1" parent="1" source="gke_cluster" target="tf_cli">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="680" y="460"/>
+                <mxPoint x="120" y="460"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_6" label="Create autoscaled node pools (https)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="control" data-model-id="step_6" data-protocol="https" data-source-label="Create autoscaled node pools (https)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.6933;exitDx=0;exitDy=0;entryX=0.5;entryY=0.6933;entryDx=0;entryDy=0;" edge="1" parent="1" source="tf_cli" target="node_pool">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="120" y="560"/>
+                <mxPoint x="1240" y="560"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_7" label="Register nodes on VPC ranges (https)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="data" data-model-id="step_7" data-protocol="https" data-source-label="Register nodes on VPC ranges (https)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.7733;exitDx=0;exitDy=0;entryX=0.5;entryY=0.7733;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_pool" target="gke_cluster">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1240" y="620"/>
+                <mxPoint x="680" y="620"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_8" label="Apply kube-dns, ip-masq &amp; KSA (k8s)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="config" data-model-id="step_8" data-protocol="k8s" data-source-label="Apply kube-dns, ip-masq &amp; KSA (k8s)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.8533;exitDx=0;exitDy=0;entryX=0.5;entryY=0.8533;entryDx=0;entryDy=0;" edge="1" parent="1" source="tf_cli" target="k8s_cfg">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="120" y="680"/>
+                <mxPoint x="1520" y="680"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_9" label="Reconcile cluster add-on ConfigMaps (https)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="data" data-model-id="step_9" data-protocol="https" data-source-label="Reconcile cluster add-on ConfigMaps (https)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.9333;exitDx=0;exitDy=0;entryX=0.5;entryY=0.9333;entryDx=0;entryDy=0;" edge="1" parent="1" source="k8s_cfg" target="gke_cluster">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1520" y="740"/>
+                <mxPoint x="680" y="740"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="legend_box" value="Legend" style="swimlane;fontStyle=1;startSize=24;fillColor=#ffffff;strokeColor=#999999;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="820" width="600" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_client" value="Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_control" value="Control" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_ingress" value="Ingress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_secret_store" value="Secret Store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="430" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_service" value="Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_worker" value="Worker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="deployment_4" name="GCP VPC &amp; GKE Deployment Topology">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="860" pageHeight="1620" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="gcp_project" label="GCP Host / Cluster Project — Shared VPC &amp; IAM Boundary" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:project" data-model-id="gcp_project" data-plane="control" data-provenance="[&#34;main.tf&#34;,&#34;sa.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="cloud" data-source-label="GCP Host / Cluster Project — Shared VPC &amp; IAM Boundary">
+          <mxCell style="shape=label;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzQyODVGNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE3LDQxIEw0Myw0MSBDNDksNDEgNTEsMzMgNDUsMjkgQzQ1LDIwIDM2LDE2IDMwLDIxIEMyNSwxMyAxNCwxNiAxNCwyNyBDOSwyOSAxMCw0MSAxNyw0MSBaIi8+PC9nPjwvc3ZnPg==;imageWidth=22;imageHeight=22;imageAlign=left;imageVerticalAlign=top;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=32;spacingTop=4;fontSize=12;fontStyle=1;rounded=1;arcSize=4;strokeColor=#4285F4;fillColor=none;fontColor=#174EA6;dashed=1;" vertex="1" parent="1">
+            <mxGeometry x="60" y="240" width="740" height="960" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="gcp_vpc" label="Cluster VPC Network — Primary &amp; Secondary IP Ranges" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:vpc" data-model-id="gcp_vpc" data-plane="data" data-provenance="[&#34;networks.tf&#34;,&#34;firewall.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="vpc" data-source-label="Cluster VPC Network — Primary &amp; Secondary IP Ranges">
+          <mxCell style="shape=label;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzM0QTg1MyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE4LDQwIEw0Myw0MCBDNDgsNDAgNTAsMzQgNDYsMzAgQzQ2LDIyIDM3LDE5IDMyLDIzIEMyOCwxNiAxNywxOCAxNywyNyBDMTEsMjkgMTIsNDAgMTgsNDAgWiIvPjxsaW5lIHgxPSIyNSIgeTE9IjQ1IiB4Mj0iMzUiIHkyPSI0NSIvPjwvZz48L3N2Zz4=;imageWidth=22;imageHeight=22;imageAlign=left;imageVerticalAlign=top;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=32;spacingTop=4;fontSize=12;fontStyle=1;rounded=1;arcSize=4;strokeColor=#34A853;fillColor=#EEF8F1;fontColor=#137333;dashed=0;" vertex="1" parent="gcp_project">
+            <mxGeometry x="30" y="50" width="680" height="880" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="cp_subnet" label="Control Plane Subnet — Private Endpoint &amp; Firewall" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:subnet" data-model-id="cp_subnet" data-network-zone="public" data-plane="edge" data-provenance="[&#34;firewall.tf&#34;,&#34;modules/private-cluster/networks.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="subnet" data-source-label="Control Plane Subnet — Private Endpoint &amp; Firewall">
+          <mxCell style="shape=label;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzFFOEUzRSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTciIHk9IjI3IiB3aWR0aD0iMjYiIGhlaWdodD0iMjAiIHJ4PSIzIi8+PHBhdGggZD0iTTIyLDI3IEwyMiwyMCBDMjIsMTMgMzgsMTMgMzgsMjAgTDM4LDI3Ii8+PGNpcmNsZSBjeD0iMzAiIGN5PSIzNyIgcj0iMi41IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9Im5vbmUiLz48L2c+PC9zdmc+;imageWidth=22;imageHeight=22;imageAlign=left;imageVerticalAlign=top;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=32;spacingTop=4;fontSize=12;fontStyle=1;rounded=1;arcSize=4;strokeColor=#1E8E3E;fillColor=#F4FBF6;fontColor=#137333;dashed=1;" vertex="1" parent="gcp_vpc">
+            <mxGeometry x="210" y="50" width="260" height="360" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="node_subnet" label="Private Worker Subnetwork — Pods &amp; Services Secondary Ranges" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:subnet" data-model-id="node_subnet" data-network-zone="private" data-plane="data" data-provenance="[&#34;networks.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="subnet" data-source-label="Private Worker Subnetwork — Pods &amp; Services Secondary Ranges">
+          <mxCell style="shape=label;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzFFOEUzRSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTciIHk9IjI3IiB3aWR0aD0iMjYiIGhlaWdodD0iMjAiIHJ4PSIzIi8+PHBhdGggZD0iTTIyLDI3IEwyMiwyMCBDMjIsMTMgMzgsMTMgMzgsMjAgTDM4LDI3Ii8+PGNpcmNsZSBjeD0iMzAiIGN5PSIzNyIgcj0iMi41IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9Im5vbmUiLz48L2c+PC9zdmc+;imageWidth=22;imageHeight=22;imageAlign=left;imageVerticalAlign=top;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=32;spacingTop=4;fontSize=12;fontStyle=1;rounded=1;arcSize=4;strokeColor=#1E8E3E;fillColor=#F4FBF6;fontColor=#137333;dashed=1;" vertex="1" parent="gcp_vpc">
+            <mxGeometry x="30" y="490" width="620" height="360" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dep_user" label="&lt;b&gt;kubectl / CI Runner&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Fleet Connect / IAM Auth&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:client" data-model-id="dep_user" data-plane="external" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="client" data-source-label="&lt;b&gt;kubectl / CI Runner&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Fleet Connect / IAM Auth&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzIzMkYzRSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMzAiIGN5PSIyMiIgcj0iOCIvPjxwYXRoIGQ9Ik0xNSw0NyBDMTYsMzUgNDQsMzUgNDUsNDciLz48L2c+PC9zdmc+;" vertex="1" parent="1">
+            <mxGeometry x="400" y="40" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dep_fw" label="&lt;b&gt;GKE Firewall Rules&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_compute_firewall&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:firewall" data-model-id="dep_fw" data-plane="edge" data-provenance="[&#34;firewall.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="ingress" data-source-label="&lt;b&gt;GKE Firewall Rules&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_compute_firewall&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iI0VBNDMzNSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMwLDEwIEw0NiwxNiBMNDYsMzAgQzQ2LDQwIDM5LDQ2IDMwLDUwIEMyMSw0NiAxNCw0MCAxNCwzMCBMMTQsMTYgWiIvPjxyZWN0IHg9IjI0IiB5PSIyOSIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMS41Ii8+PHBhdGggZD0iTTI2LDI5IEwyNiwyNSBDMjYsMjIgMzQsMjIgMzQsMjUgTDM0LDI5Ii8+PC9nPjwvc3ZnPg==;" vertex="1" parent="cp_subnet">
+            <mxGeometry x="100" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dep_cluster" label="&lt;b&gt;GKE Control Plane&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_container_cluster&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:gke" data-model-id="dep_cluster" data-plane="control" data-provenance="[&#34;cluster.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="control" data-source-label="&lt;b&gt;GKE Control Plane&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_container_cluster&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzQyODVGNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlnb24gcG9pbnRzPSIzMCwxMSA0NiwyMCA0Niw0MCAzMCw0OSAxNCw0MCAxNCwyMCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0ibm9uZSIvPjxsaW5lIHgxPSIzMCIgeTE9IjExIiB4Mj0iMzAiIHkyPSIyNCIvPjxsaW5lIHgxPSI0NiIgeTE9IjIwIiB4Mj0iMzUiIHkyPSIyNyIvPjxsaW5lIHgxPSI0NiIgeTE9IjQwIiB4Mj0iMzUiIHkyPSIzMyIvPjxsaW5lIHgxPSIzMCIgeTE9IjQ5IiB4Mj0iMzAiIHkyPSIzNiIvPjxsaW5lIHgxPSIxNCIgeTE9IjQwIiB4Mj0iMjUiIHkyPSIzMyIvPjxsaW5lIHgxPSIxNCIgeTE9IjIwIiB4Mj0iMjUiIHkyPSIyNyIvPjwvZz48L3N2Zz4=;" vertex="1" parent="cp_subnet">
+            <mxGeometry x="100" y="230" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dep_pool" label="&lt;b&gt;Node Pools&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_container_node_pool&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:node_pool" data-model-id="dep_pool" data-plane="data" data-provenance="[&#34;cluster.tf&#34;,&#34;modules/gke-node-pool/main.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="worker" data-source-label="&lt;b&gt;Node Pools&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_container_node_pool&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzQyODVGNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSIyIi8+PHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIxIi8+PGxpbmUgeDE9IjI0IiB5MT0iMTEiIHgyPSIyNCIgeTI9IjE4Ii8+PGxpbmUgeDE9IjMwIiB5MT0iMTEiIHgyPSIzMCIgeTI9IjE4Ii8+PGxpbmUgeDE9IjM2IiB5MT0iMTEiIHgyPSIzNiIgeTI9IjE4Ii8+PGxpbmUgeDE9IjI0IiB5MT0iNDIiIHgyPSIyNCIgeTI9IjQ5Ii8+PGxpbmUgeDE9IjMwIiB5MT0iNDIiIHgyPSIzMCIgeTI9IjQ5Ii8+PGxpbmUgeDE9IjM2IiB5MT0iNDIiIHgyPSIzNiIgeTI9IjQ5Ii8+PGxpbmUgeDE9IjExIiB5MT0iMjQiIHgyPSIxOCIgeTI9IjI0Ii8+PGxpbmUgeDE9IjExIiB5MT0iMzAiIHgyPSIxOCIgeTI9IjMwIi8+PGxpbmUgeDE9IjExIiB5MT0iMzYiIHgyPSIxOCIgeTI9IjM2Ii8+PGxpbmUgeDE9IjQyIiB5MT0iMjQiIHgyPSI0OSIgeTI9IjI0Ii8+PGxpbmUgeDE9IjQyIiB5MT0iMzAiIHgyPSI0OSIgeTI9IjMwIi8+PGxpbmUgeDE9IjQyIiB5MT0iMzYiIHgyPSI0OSIgeTI9IjM2Ii8+PC9nPjwvc3ZnPg==;" vertex="1" parent="node_subnet">
+            <mxGeometry x="110" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dep_pods" label="&lt;b&gt;DNS / ip-masq / KSA&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;In-Cluster K8s Workloads&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="k8s:pod" data-model-id="dep_pods" data-plane="data" data-provenance="[&#34;dns.tf&#34;,&#34;masq.tf&#34;,&#34;modules/workload-identity/main.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="service" data-source-label="&lt;b&gt;DNS / ip-masq / KSA&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;In-Cluster K8s Workloads&lt;/font&gt;">
+          <mxCell style="aspect=fixed;sketch=0;html=1;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#326CE5;strokeColor=#ffffff;fontColor=#1f2328;fontSize=11;labelBackgroundColor=#ffffff;spacingTop=4;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=pod;" vertex="1" parent="node_subnet">
+            <mxGeometry x="460" y="50" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dep_fleet" label="&lt;b&gt;GKE Fleet Hub&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_gke_hub_membership&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:fleet" data-model-id="dep_fleet" data-plane="control" data-provenance="[&#34;modules/fleet-membership/membership.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="controller" data-source-label="&lt;b&gt;GKE Fleet Hub&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_gke_hub_membership&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzQyODVGNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlnb24gcG9pbnRzPSIzMCwxMSA0NiwyMCA0Niw0MCAzMCw0OSAxNCw0MCAxNCwyMCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0ibm9uZSIvPjxsaW5lIHgxPSIzMCIgeTE9IjExIiB4Mj0iMzAiIHkyPSIyNCIvPjxsaW5lIHgxPSI0NiIgeTE9IjIwIiB4Mj0iMzUiIHkyPSIyNyIvPjxsaW5lIHgxPSI0NiIgeTE9IjQwIiB4Mj0iMzUiIHkyPSIzMyIvPjxsaW5lIHgxPSIzMCIgeTE9IjQ5IiB4Mj0iMzAiIHkyPSIzNiIvPjxsaW5lIHgxPSIxNCIgeTE9IjQwIiB4Mj0iMjUiIHkyPSIzMyIvPjxsaW5lIHgxPSIxNCIgeTE9IjIwIiB4Mj0iMjUiIHkyPSIyNyIvPjwvZz48L3N2Zz4=;" vertex="1" parent="node_subnet">
+            <mxGeometry x="280" y="230" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dep_kms" label="&lt;b&gt;BinAuthZ KMS Key&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_kms_crypto_key&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:kms" data-model-id="dep_kms" data-plane="state" data-provenance="[&#34;modules/binary-authorization/main.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="secret_store" data-source-label="&lt;b&gt;BinAuthZ KMS Key&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_kms_crypto_key&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iI0VBNDMzNSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMjIiIGN5PSIzMCIgcj0iOCIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iMzAiIHI9IjIuNSIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIi8+PGxpbmUgeDE9IjMwIiB5MT0iMzAiIHgyPSI0OSIgeTI9IjMwIi8+PGxpbmUgeDE9IjQxIiB5MT0iMzAiIHgyPSI0MSIgeTI9IjM4Ii8+PGxpbmUgeDE9IjQ3IiB5MT0iMzAiIHgyPSI0NyIgeTI9IjM2Ii8+PC9nPjwvc3ZnPg==;" vertex="1" parent="1">
+            <mxGeometry x="100" y="1300" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dep_iam" label="&lt;b&gt;Workload Identity SA&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_service_account&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:iam" data-model-id="dep_iam" data-plane="state" data-provenance="[&#34;sa.tf&#34;,&#34;modules/workload-identity/main.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="iam" data-source-label="&lt;b&gt;Workload Identity SA&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;google_service_account&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iI0VBNDMzNSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMwLDEwIEw0NiwxNiBMNDYsMzAgQzQ2LDQwIDM5LDQ2IDMwLDUwIEMyMSw0NiAxNCw0MCAxNCwzMCBMMTQsMTYgWiIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMjUiIHI9IjQuNSIvPjxwYXRoIGQ9Ik0yMSwzOSBDMjIsMzMgMzgsMzMgMzksMzkiLz48L2c+PC9zdmc+;" vertex="1" parent="1">
+            <mxGeometry x="370" y="1300" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dep_logs" label="&lt;b&gt;Cloud Logging &amp;amp; Monitoring&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Control Plane &amp;amp; Node Logs&lt;/font&gt;" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-icon="gcp:logs" data-model-id="dep_logs" data-plane="observability" data-provenance="[&#34;cluster.tf&#34;]" data-repo="github.com/terraform-google-modules/terraform-google-kubernetes-engine" data-role="observer" data-source-label="&lt;b&gt;Cloud Logging &amp;amp; Monitoring&lt;/b&gt;&lt;br&gt;&lt;font color=&#34;#545B64&#34; style=&#34;font-size:10px&#34;&gt;Control Plane &amp;amp; Node Logs&lt;/font&gt;">
+          <mxCell style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontColor=#1f2328;aspect=fixed;imageAspect=0;labelBackgroundColor=#ffffff;spacingTop=4;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iI0YyOTkwMCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTIiIHk9IjEzIiB3aWR0aD0iMzYiIGhlaWdodD0iMzQiIHJ4PSIzIi8+PHBvbHlsaW5lIHBvaW50cz0iMTcsMzIgMjQsMzIgMjgsMjIgMzMsMzggMzcsMjkgNDMsMjkiLz48bGluZSB4MT0iMTciIHkxPSI0MSIgeDI9IjMwIiB5Mj0iNDEiLz48L2c+PC9zdmc+;" vertex="1" parent="1">
+            <mxGeometry x="670" y="1300" width="60" height="60" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="user_to_fw" label="HTTPS :443 (tls)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="data" data-model-id="user_to_fw" data-protocol="tls" data-source-label="HTTPS :443 (tls)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dep_user" target="dep_fw">
+            <mxGeometry x="-0.098" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="540" y="70"/>
+                <mxPoint x="540" y="370"/>
+                <mxPoint x="430" y="370"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="fw_to_cp" label="Master Authorized (https)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="data" data-model-id="fw_to_cp" data-protocol="https" data-source-label="Master Authorized (https)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dep_fw" target="dep_cluster">
+            <mxGeometry x="0.529" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="540" y="420"/>
+                <mxPoint x="540" y="550"/>
+                <mxPoint x="430" y="550"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="cp_to_pool" label="Kubelet Control (https)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="control" data-model-id="cp_to_pool" data-protocol="https" data-source-label="Kubelet Control (https)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0;exitY=0.333;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dep_cluster" target="dep_pool">
+            <mxGeometry x="0.421" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="260" y="590"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="pool_to_pods" label="Schedule Pods" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="data" data-model-id="pool_to_pods" data-source-label="Schedule Pods">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.333;entryDx=0;entryDy=0;" edge="1" parent="1" source="dep_pool" target="dep_pods">
+            <mxGeometry x="-0.467" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="440" y="860"/>
+                <mxPoint x="440" y="850"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="cp_to_fleet" label="Fleet Register (grpc)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="control" data-model-id="cp_to_fleet" data-protocol="grpc" data-source-label="Fleet Register (grpc)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.333;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dep_cluster" target="dep_fleet">
+            <mxGeometry x="-0.279" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="540" y="590"/>
+                <mxPoint x="540" y="870"/>
+                <mxPoint x="430" y="870"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="cp_to_kms" label="Attestor Verify (kms)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="config" data-model-id="cp_to_kms" data-protocol="kms" data-source-label="Attestor Verify (kms)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0;exitY=0.667;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dep_cluster" target="dep_kms">
+            <mxGeometry x="-0.72" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="110" y="610"/>
+                <mxPoint x="110" y="1280"/>
+                <mxPoint x="130" y="1280"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="pods_to_iam" label="OIDC Token (iam)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="config" data-model-id="pods_to_iam" data-protocol="iam" data-source-label="OIDC Token (iam)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0;exitY=0.667;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dep_pods" target="dep_iam">
+            <mxGeometry x="-0.465" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="560" y="870"/>
+                <mxPoint x="560" y="860"/>
+                <mxPoint x="500" y="860"/>
+                <mxPoint x="500" y="1050"/>
+                <mxPoint x="540" y="1050"/>
+                <mxPoint x="540" y="1280"/>
+                <mxPoint x="400" y="1280"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="cp_to_logs" label="Audit Logs (tls)" data-commit="22bcab5eba6e92cc4f0cec135e1572e7e5a08df5" data-kind="observe" data-model-id="cp_to_logs" data-protocol="tls" data-source-label="Audit Logs (tls)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d6b656;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.667;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dep_cluster" target="dep_logs">
+            <mxGeometry x="-0.709" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="750" y="610"/>
+                <mxPoint x="750" y="1280"/>
+                <mxPoint x="700" y="1280"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="legend_box" value="Legend" style="swimlane;fontStyle=1;startSize=24;fillColor=#ffffff;strokeColor=#999999;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1450" width="600" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_client" value="Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_cloud" value="Cloud" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_control" value="Control" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_controller" value="Controller" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="430" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_iam" value="IAM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EA4335;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_ingress" value="Ingress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EA4335;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_observer" value="Observer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F29900;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_secret_store" value="Secret Store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EA4335;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="430" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_service" value="Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#326CE5;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="90" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_subnet" value="Subnet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E8E3E;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="90" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_vpc" value="VPC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#34A853;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="90" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_worker" value="Worker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#666666;fontColor=#ffffff;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="430" y="90" width="120" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

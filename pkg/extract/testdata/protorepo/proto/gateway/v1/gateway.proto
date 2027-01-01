@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package gateway.v1;
+
+option go_package = "github.com/acme/protorepo/gen/gateway/v1;gatewayv1";
+
+import "common/v1/types.proto";
+import "google/protobuf/empty.proto";
+
+/*
+ * GatewayService defines unary, client-streaming, server-streaming,
+ * and bidirectional-streaming RPCs.
+ */
+service GatewayService {
+  // Unary RPC
+  rpc GetStatus (StatusRequest) returns (StatusResponse);
+
+  // Client-streaming RPC
+  rpc UploadChunks (stream UploadChunkRequest) returns (UploadSummary);
+
+  // Server-streaming RPC
+  rpc WatchEvents (WatchRequest) returns (stream common.v1.Event);
+
+  // Bidirectional-streaming RPC with RPC options block
+  rpc Tunnel (stream TunnelFrame) returns (stream TunnelFrame) {
+    option deprecated = false;
+  }
+
+  rpc Ping (google.protobuf.Empty) returns (google.protobuf.Empty);
+}
+
+message StatusRequest {
+  common.v1.JobID job_id = 1;
+}
+
+message StatusResponse {
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    STATE_READY = 1;
+  }
+
+  State state = 1;
+  oneof detail {
+    string message = 2;
+    int32 code = 3;
+  }
+}
+
+message UploadChunkRequest {
+  bytes payload = 1;
+}
+
+message UploadSummary {
+  int64 total_bytes = 1;
+}
+
+message WatchRequest {
+  string topic = 1;
+}
+
+message TunnelFrame {
+  bytes data = 1;
+}

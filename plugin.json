@@ -1,0 +1,15 @@
+{
+  "name": "drawctl",
+  "displayName": "drawctl Architecture Diagrams",
+  "description": "Generate, render, sync, and verify editable Draw.io (.drawio and .drawio.svg) systems and DevOps architecture diagrams grounded in extracted repository facts with zero extra API keys.",
+  "author": "Aman Samal Magar",
+  "homepage": "https://github.com/amanmagar/drawctl",
+  "repository": "https://github.com/amanmagar/drawctl",
+  "suggestedPrompts": [
+    "Extract facts from this repository with drawctl and generate a multi-tab .drawio and .drawio.svg architecture diagram (context, containers, sequence, deployment).",
+    "Analyze this codebase using drawctl extract and build a Control Plane vs. Data Plane containers diagram in docs/architecture.",
+    "Trace the startup and primary request lifecycle of this service into a drawctl sequence diagram and verify provenance with drawctl check --strict.",
+    "Generate a deployment topology diagram from our Kubernetes manifests, Dockerfiles, and Terraform modules using drawctl without losing manual layout edits.",
+    "Update docs/architecture.drawio using drawctl sync after our recent refactor and run drawctl check --repo . --strict."
+  ]
+}

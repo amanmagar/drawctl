@@ -1,0 +1,30 @@
+services:
+  checkout-api:
+    image: ghcr.io/acme/checkout-api:latest
+    ports:
+      - "8080:8080"
+    networks:
+      - backend
+    depends_on:
+      - postgres
+    environment:
+      - INLINE_SECRET=REDLINE_CANARY_COMPOSE_ENV_011
+    secrets:
+      - compose_db_secret
+      - compose_jwt_key
+
+  postgres:
+    image: postgres:16-alpine
+    networks:
+      - backend
+    secrets:
+      - compose_db_secret
+
+networks:
+  backend: {}
+
+secrets:
+  compose_db_secret:
+    external: true
+  compose_jwt_key:
+    file: ./secrets/jwt.key

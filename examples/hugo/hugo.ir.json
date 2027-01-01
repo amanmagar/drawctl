@@ -1,0 +1,465 @@
+{
+  "schema": "drawctl/ir/v1",
+  "metadata": {
+    "title": "hugo",
+    "repo": "github.com/gohugoio/hugo",
+    "commit": "c5b783a2ef746b660a92b558d57b61dd0ee5720d"
+  },
+  "views": [
+    {
+      "type": "context",
+      "title": "System Context",
+      "nodes": [
+        {
+          "id": "author_cli",
+          "label": "Developer / CI",
+          "sublabel": "hugo build / server / deploy",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "hugo_boundary",
+          "label": "Hugo Static Site Engine",
+          "role": "boundary",
+          "plane": "edge",
+          "provenance": ["main.go"]
+        },
+        {
+          "id": "hugo_engine",
+          "label": "Hugo Core Binary",
+          "sublabel": "CLI, live server & build pipeline",
+          "role": "service",
+          "plane": "data",
+          "parent": "hugo_boundary",
+          "provenance": ["main.go", "commands", "hugolib"]
+        },
+        {
+          "id": "hugo_modules",
+          "label": "Remote Modules & Assets",
+          "sublabel": "Go modules, npm, remote fetch",
+          "role": "external",
+          "plane": "external"
+        },
+        {
+          "id": "browser_client",
+          "label": "Browser (LiveReload)",
+          "sublabel": "HTTP :1313 & WebSocket reload",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "cloud_deploy",
+          "label": "CDN / Cloud Storage",
+          "sublabel": "Static site deploy target",
+          "role": "store",
+          "plane": "external"
+        }
+      ],
+      "edges": [
+        {
+          "id": "dev_to_hugo",
+          "source": "author_cli",
+          "target": "hugo_engine",
+          "label": "CLI Commands & Watch",
+          "protocol": "cli",
+          "kind": "data"
+        },
+        {
+          "id": "hugo_to_modules",
+          "source": "hugo_engine",
+          "target": "hugo_modules",
+          "label": "Fetch Themes & Remote",
+          "protocol": "https",
+          "kind": "config"
+        },
+        {
+          "id": "hugo_to_browser",
+          "source": "hugo_engine",
+          "target": "browser_client",
+          "label": "Serve HTML & Reload",
+          "protocol": "http/ws",
+          "kind": "data"
+        },
+        {
+          "id": "hugo_to_cdn",
+          "source": "hugo_engine",
+          "target": "cloud_deploy",
+          "label": "Upload Public Site",
+          "protocol": "https",
+          "kind": "data"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "type": "containers",
+      "title": "Hugo Build & Server Subsystems",
+      "nodes": [
+        {
+          "id": "user_dev",
+          "label": "Developer / Browser",
+          "sublabel": "CLI & HTTP :1313",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "cli_server",
+          "label": "CLI & Dev Server",
+          "sublabel": "Cobra cmds, HTTP & LiveReload",
+          "role": "ingress",
+          "plane": "edge",
+          "provenance": ["main.go", "commands", "livereload"]
+        },
+        {
+          "id": "config_modules",
+          "label": "Config & Modules",
+          "sublabel": "allconfig, Hugo/npm modules",
+          "role": "controller",
+          "plane": "control",
+          "provenance": ["config", "modules"]
+        },
+        {
+          "id": "file_watcher",
+          "label": "FS & Change Watcher",
+          "sublabel": "hugofs overlays & batcher",
+          "role": "controller",
+          "plane": "control",
+          "provenance": ["hugofs", "watcher"]
+        },
+        {
+          "id": "build_engine",
+          "label": "Site Build Engine",
+          "sublabel": "Content tree, Goldmark & parser",
+          "role": "worker",
+          "plane": "data",
+          "provenance": ["hugolib", "parser", "markup/goldmark"]
+        },
+        {
+          "id": "tpl_resources",
+          "label": "Templates & Assets",
+          "sublabel": "tpl, esbuild, Dart Sass, images",
+          "role": "service",
+          "plane": "data",
+          "provenance": ["tpl", "resources", "internal/js/esbuild"]
+        },
+        {
+          "id": "pub_deploy",
+          "label": "Publisher & Deploy",
+          "sublabel": "Minifiers, output & cloud sync",
+          "role": "service",
+          "plane": "data",
+          "provenance": ["output", "publisher", "deploy"]
+        },
+        {
+          "id": "caches",
+          "label": "Dyna & File Caches",
+          "sublabel": "Memory, disk & HTTP cache",
+          "role": "cache",
+          "plane": "state",
+          "provenance": ["cache/dynacache", "cache/filecache"]
+        },
+        {
+          "id": "metrics_diag",
+          "label": "Metrics & Loggers",
+          "sublabel": "Template metrics & error diag",
+          "role": "observer",
+          "plane": "observability",
+          "provenance": ["metrics", "common/loggers"]
+        }
+      ],
+      "edges": [
+        {
+          "id": "dev_to_cli",
+          "source": "user_dev",
+          "target": "cli_server",
+          "label": "hugo server",
+          "protocol": "http/cli",
+          "kind": "data"
+        },
+        {
+          "id": "cli_to_config",
+          "source": "cli_server",
+          "target": "config_modules",
+          "label": "Load Config",
+          "protocol": "internal",
+          "kind": "config"
+        },
+        {
+          "id": "config_to_watch",
+          "source": "config_modules",
+          "target": "file_watcher",
+          "label": "Mount FS",
+          "protocol": "internal",
+          "kind": "control"
+        },
+        {
+          "id": "watch_to_build",
+          "source": "file_watcher",
+          "target": "build_engine",
+          "label": "Rebuild Trigger",
+          "protocol": "chan",
+          "kind": "async"
+        },
+        {
+          "id": "build_to_tpl",
+          "source": "build_engine",
+          "target": "tpl_resources",
+          "label": "Render Pages",
+          "protocol": "internal",
+          "kind": "data"
+        },
+        {
+          "id": "tpl_to_pub",
+          "source": "tpl_resources",
+          "target": "pub_deploy",
+          "label": "Write Public",
+          "protocol": "internal",
+          "kind": "data"
+        },
+        {
+          "id": "tpl_to_cache",
+          "source": "tpl_resources",
+          "target": "caches",
+          "label": "Cache Assets",
+          "protocol": "mem/fs",
+          "kind": "data"
+        },
+        {
+          "id": "metrics_to_build",
+          "source": "metrics_diag",
+          "target": "build_engine",
+          "label": "Track Timing",
+          "protocol": "internal",
+          "kind": "observe"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "type": "sequence",
+      "title": "Live Rebuild & Serve Lifecycle",
+      "nodes": [
+        {
+          "id": "browser",
+          "label": "Browser",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "watcher",
+          "label": "FS Watcher",
+          "role": "controller",
+          "plane": "control",
+          "provenance": ["watcher", "hugofs"]
+        },
+        {
+          "id": "server",
+          "label": "Server & LiveReload",
+          "role": "ingress",
+          "plane": "edge",
+          "provenance": ["commands", "livereload"]
+        },
+        {
+          "id": "builder",
+          "label": "HugoSites Engine",
+          "role": "worker",
+          "plane": "data",
+          "provenance": ["hugolib", "tpl", "resources"]
+        },
+        {
+          "id": "publisher",
+          "label": "Publisher & Cache",
+          "role": "store",
+          "plane": "state",
+          "provenance": ["publisher", "cache/dynacache"]
+        }
+      ],
+      "edges": [],
+      "steps": [
+        {
+          "order": 1,
+          "phase": "Initial Build",
+          "from": "server",
+          "to": "builder",
+          "label": "Build(config, fs)",
+          "protocol": "internal",
+          "kind": "sync"
+        },
+        {
+          "order": 2,
+          "phase": "Initial Build",
+          "from": "builder",
+          "to": "publisher",
+          "label": "Render & cache outputs",
+          "protocol": "internal",
+          "kind": "data"
+        },
+        {
+          "order": 3,
+          "phase": "Initial Build",
+          "from": "publisher",
+          "to": "server",
+          "label": "Site ready (:1313)",
+          "protocol": "internal",
+          "kind": "return"
+        },
+        {
+          "order": 4,
+          "phase": "Live Rebuild",
+          "from": "watcher",
+          "to": "server",
+          "label": "Batch file-change event",
+          "protocol": "chan",
+          "kind": "async"
+        },
+        {
+          "order": 5,
+          "phase": "Live Rebuild",
+          "from": "server",
+          "to": "builder",
+          "label": "Partial incremental rebuild",
+          "protocol": "internal",
+          "kind": "control"
+        },
+        {
+          "order": 6,
+          "phase": "Live Rebuild",
+          "from": "builder",
+          "to": "publisher",
+          "label": "Invalidate & republish",
+          "protocol": "internal",
+          "kind": "data"
+        },
+        {
+          "order": 7,
+          "phase": "Live Rebuild",
+          "from": "server",
+          "to": "browser",
+          "label": "WS reload notification",
+          "protocol": "ws",
+          "kind": "async"
+        },
+        {
+          "order": 8,
+          "phase": "Live Rebuild",
+          "from": "browser",
+          "to": "server",
+          "label": "GET updated page",
+          "protocol": "http",
+          "kind": "sync"
+        },
+        {
+          "order": 9,
+          "phase": "Live Rebuild",
+          "from": "server",
+          "to": "browser",
+          "label": "200 HTML + assets",
+          "protocol": "http",
+          "kind": "return"
+        }
+      ]
+    },
+    {
+      "type": "deployment",
+      "title": "Dockerfile Multi-Stage Build Topology",
+      "nodes": [
+        {
+          "id": "docker_build_zone",
+          "label": "Multi-Stage Build",
+          "role": "cluster",
+          "plane": "control",
+          "network_zone": "build",
+          "provenance": ["Dockerfile"]
+        },
+        {
+          "id": "stage_xx",
+          "label": "xx Toolchain",
+          "sublabel": "tonistiigi/xx:1.5.0",
+          "role": "container",
+          "plane": "control",
+          "parent": "docker_build_zone",
+          "provenance": ["Dockerfile"]
+        },
+        {
+          "id": "stage_gobuild",
+          "label": "gobuild Base",
+          "sublabel": "golang:alpine",
+          "role": "container",
+          "plane": "control",
+          "parent": "docker_build_zone",
+          "provenance": ["Dockerfile"]
+        },
+        {
+          "id": "stage_build",
+          "label": "build Stage",
+          "sublabel": "Compile hugo binary",
+          "role": "worker",
+          "plane": "data",
+          "parent": "docker_build_zone",
+          "provenance": ["Dockerfile", "main.go"]
+        },
+        {
+          "id": "stage_dartsass",
+          "label": "dart-sass Stage",
+          "sublabel": "alpine:${ALPINE_VERSION}",
+          "role": "service",
+          "plane": "data",
+          "parent": "docker_build_zone",
+          "provenance": ["Dockerfile"]
+        },
+        {
+          "id": "runtime_zone",
+          "label": "Runtime Image",
+          "role": "vpc",
+          "plane": "edge",
+          "network_zone": "runtime",
+          "provenance": ["Dockerfile"]
+        },
+        {
+          "id": "stage_final",
+          "label": "final Container",
+          "sublabel": "Expose TCP :1313",
+          "role": "ingress",
+          "plane": "edge",
+          "parent": "runtime_zone",
+          "provenance": ["Dockerfile"]
+        }
+      ],
+      "edges": [
+        {
+          "id": "xx_to_build",
+          "source": "stage_xx",
+          "target": "stage_build",
+          "label": "Cross-compile",
+          "protocol": "copy",
+          "kind": "config"
+        },
+        {
+          "id": "gobuild_to_build",
+          "source": "stage_gobuild",
+          "target": "stage_build",
+          "label": "Go SDK",
+          "protocol": "from",
+          "kind": "config"
+        },
+        {
+          "id": "build_to_final",
+          "source": "stage_build",
+          "target": "stage_final",
+          "label": "COPY hugo",
+          "protocol": "copy",
+          "kind": "data"
+        },
+        {
+          "id": "sass_to_final",
+          "source": "stage_dartsass",
+          "target": "stage_final",
+          "label": "COPY dart-sass",
+          "protocol": "copy",
+          "kind": "data"
+        }
+      ],
+      "steps": []
+    }
+  ]
+}

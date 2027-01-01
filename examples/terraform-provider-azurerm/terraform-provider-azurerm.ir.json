@@ -1,0 +1,397 @@
+{
+  "schema": "drawctl/ir/v1",
+  "metadata": {
+    "title": "terraform-provider-azurerm",
+    "repo": "github.com/hashicorp/terraform-provider-azurerm",
+    "commit": "0c50f4d4a0b4231c782750824dd031a4905a6361"
+  },
+  "views": [
+    {
+      "type": "context",
+      "title": "System Context",
+      "nodes": [
+        {
+          "id": "terraform_cli",
+          "label": "Terraform / OpenTofu CLI",
+          "sublabel": "Plan, Apply, Refresh, Import",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "provider_boundary",
+          "label": "terraform-provider-azurerm",
+          "role": "boundary",
+          "plane": "edge",
+          "provenance": ["main.go"]
+        },
+        {
+          "id": "provider_plugin",
+          "label": "AzureRM Provider Plugin",
+          "sublabel": "gRPC plugin • 135 service domains",
+          "role": "service",
+          "plane": "data",
+          "parent": "provider_boundary",
+          "provenance": ["main.go", "internal/provider", "internal/sdk"]
+        },
+        {
+          "id": "schema_api_tool",
+          "label": "Schema API & Generators",
+          "sublabel": "Codegen & schema inspection CLI/HTTP",
+          "role": "observer",
+          "plane": "observability",
+          "parent": "provider_boundary",
+          "provenance": ["internal/tools/schema-api/main.go", "internal/tools/generator-services/main.go"]
+        },
+        {
+          "id": "azure_arm",
+          "label": "Azure Resource Manager",
+          "sublabel": "Control-plane REST API & LROs",
+          "role": "external",
+          "plane": "external"
+        },
+        {
+          "id": "entra_graph",
+          "label": "Entra ID & MS Graph",
+          "sublabel": "OIDC / SP / MSI Auth & identity",
+          "role": "secret_store",
+          "plane": "external"
+        },
+        {
+          "id": "azure_dataplane",
+          "label": "Azure Data-Plane APIs",
+          "sublabel": "Key Vault, Storage Blob, App Service",
+          "role": "store",
+          "plane": "external"
+        }
+      ],
+      "edges": [
+        {
+          "id": "cli_to_plugin",
+          "source": "terraform_cli",
+          "target": "provider_plugin",
+          "label": "gRPC Plugin Protocol",
+          "protocol": "grpc",
+          "kind": "data"
+        },
+        {
+          "id": "plugin_to_entra",
+          "source": "provider_plugin",
+          "target": "entra_graph",
+          "label": "Acquire Auth Token",
+          "protocol": "https",
+          "kind": "config"
+        },
+        {
+          "id": "plugin_to_arm",
+          "source": "provider_plugin",
+          "target": "azure_arm",
+          "label": "CRUD & Poll LRO",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "id": "plugin_to_dataplane",
+          "source": "provider_plugin",
+          "target": "azure_dataplane",
+          "label": "Secrets / Blobs / Publish",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "id": "schema_to_plugin",
+          "source": "schema_api_tool",
+          "target": "provider_plugin",
+          "label": "Inspect & Scaffold",
+          "protocol": "internal",
+          "kind": "observe"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "type": "containers",
+      "title": "Provider Runtime & Subsystems",
+      "nodes": [
+        {
+          "id": "tf_core",
+          "label": "Terraform Core",
+          "sublabel": "RPC Caller",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "plugin_mux",
+          "label": "gRPC Plugin Entrypoint",
+          "sublabel": "Muxed SDKv2 + Framework server",
+          "role": "gateway",
+          "plane": "edge",
+          "provenance": ["main.go", "internal/provider"]
+        },
+        {
+          "id": "provider_fw",
+          "label": "Framework & Functions",
+          "sublabel": "Plugin Framework & provider funcs",
+          "role": "ingress",
+          "plane": "edge",
+          "provenance": ["internal/provider/framework", "internal/provider/function"]
+        },
+        {
+          "id": "client_auth",
+          "label": "Client & Auth Builder",
+          "sublabel": "ARM, Graph & Account clients",
+          "role": "secret_store",
+          "plane": "control",
+          "provenance": ["internal/clients", "internal/clients/account", "internal/clients/graph"]
+        },
+        {
+          "id": "rp_features",
+          "label": "RP Registration & Flags",
+          "sublabel": "Features, locks & preflight checks",
+          "role": "controller",
+          "plane": "control",
+          "provenance": ["internal/resourceproviders", "internal/features", "internal/locks", "internal/preflight"]
+        },
+        {
+          "id": "typed_sdk",
+          "label": "Typed SDK & Pollers",
+          "sublabel": "CRUD runner, LRO pollers, timeouts",
+          "role": "worker",
+          "plane": "data",
+          "provenance": ["internal/sdk", "internal/custompollers", "internal/timeouts"]
+        },
+        {
+          "id": "azure_services",
+          "label": "Azure Service Domains",
+          "sublabel": "135 domains (compute, net, kv...)",
+          "role": "service",
+          "plane": "data",
+          "provenance": ["internal/services/compute", "internal/services/network", "internal/services/keyvault", "internal/services/storage", "internal/services/containers", "internal/services/appservice"]
+        },
+        {
+          "id": "tf_state_helpers",
+          "label": "PluginSDK & State Helpers",
+          "sublabel": "Schema, state, diff & validation",
+          "role": "store",
+          "plane": "state",
+          "provenance": ["internal/tf/pluginsdk", "internal/tf/schema", "internal/tf/state", "internal/tf/validation"]
+        },
+        {
+          "id": "tooling_obs",
+          "label": "Schema API & Dev Tooling",
+          "sublabel": "schema-api daemon & 15 codegen CLIs",
+          "role": "observer",
+          "plane": "observability",
+          "provenance": ["internal/tools/schema-api/main.go", "internal/acceptance", "internal/vcr"]
+        }
+      ],
+      "edges": [
+        {
+          "id": "core_to_mux",
+          "source": "tf_core",
+          "target": "plugin_mux",
+          "label": "gRPC RPCs",
+          "protocol": "grpc",
+          "kind": "data"
+        },
+        {
+          "id": "mux_to_fw",
+          "source": "plugin_mux",
+          "target": "provider_fw",
+          "label": "Route Framework RPC",
+          "protocol": "grpc",
+          "kind": "data"
+        },
+        {
+          "id": "mux_to_clients",
+          "source": "plugin_mux",
+          "target": "client_auth",
+          "label": "Configure Clients",
+          "protocol": "internal",
+          "kind": "config"
+        },
+        {
+          "id": "clients_to_rp",
+          "source": "client_auth",
+          "target": "rp_features",
+          "label": "Register RPs & Locks",
+          "protocol": "https",
+          "kind": "control"
+        },
+        {
+          "id": "rp_to_sdk",
+          "source": "rp_features",
+          "target": "typed_sdk",
+          "label": "Gate & Lock Execution",
+          "protocol": "internal",
+          "kind": "control"
+        },
+        {
+          "id": "sdk_to_services",
+          "source": "typed_sdk",
+          "target": "azure_services",
+          "label": "Execute CRUD & Poll",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "id": "services_to_state",
+          "source": "azure_services",
+          "target": "tf_state_helpers",
+          "label": "Decode / Persist State",
+          "protocol": "internal",
+          "kind": "data"
+        },
+        {
+          "id": "tooling_to_services",
+          "source": "tooling_obs",
+          "target": "azure_services",
+          "label": "Inspect & VCR Tests",
+          "protocol": "http",
+          "kind": "observe"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "type": "sequence",
+      "title": "Configure & Resource Apply Lifecycle",
+      "nodes": [
+        {
+          "id": "tf_cli",
+          "label": "Terraform CLI",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "provider",
+          "label": "Provider Mux",
+          "role": "gateway",
+          "plane": "edge",
+          "provenance": ["main.go", "internal/provider"]
+        },
+        {
+          "id": "clients",
+          "label": "Clients & RP Reg",
+          "role": "controller",
+          "plane": "control",
+          "provenance": ["internal/clients", "internal/resourceproviders"]
+        },
+        {
+          "id": "service",
+          "label": "SDK & Service",
+          "role": "worker",
+          "plane": "data",
+          "provenance": ["internal/sdk", "internal/services/network", "internal/custompollers"]
+        },
+        {
+          "id": "arm_api",
+          "label": "Azure ARM API",
+          "role": "external",
+          "plane": "external"
+        }
+      ],
+      "edges": [],
+      "steps": [
+        {
+          "order": 1,
+          "phase": "Configure Provider",
+          "from": "tf_cli",
+          "to": "provider",
+          "label": "ConfigureProvider RPC",
+          "protocol": "grpc",
+          "kind": "sync"
+        },
+        {
+          "order": 2,
+          "phase": "Configure Provider",
+          "from": "provider",
+          "to": "clients",
+          "label": "Build ARM & Graph clients",
+          "protocol": "internal",
+          "kind": "config"
+        },
+        {
+          "order": 3,
+          "phase": "Configure Provider",
+          "from": "clients",
+          "to": "arm_api",
+          "label": "Auth & register RPs",
+          "protocol": "https",
+          "kind": "control"
+        },
+        {
+          "order": 4,
+          "phase": "Configure Provider",
+          "from": "arm_api",
+          "to": "clients",
+          "label": "Registered OK",
+          "protocol": "https",
+          "kind": "return"
+        },
+        {
+          "order": 5,
+          "phase": "Resource Apply",
+          "from": "tf_cli",
+          "to": "provider",
+          "label": "ApplyResourceChange",
+          "protocol": "grpc",
+          "kind": "sync"
+        },
+        {
+          "order": 6,
+          "phase": "Resource Apply",
+          "from": "provider",
+          "to": "service",
+          "label": "Acquire lock & dispatch Create",
+          "protocol": "internal",
+          "kind": "data"
+        },
+        {
+          "order": 7,
+          "phase": "Resource Apply",
+          "from": "service",
+          "to": "arm_api",
+          "label": "PUT resource & poll LRO",
+          "protocol": "https",
+          "kind": "async"
+        },
+        {
+          "order": 8,
+          "phase": "Resource Apply",
+          "from": "arm_api",
+          "to": "service",
+          "label": "200 Provisioned",
+          "protocol": "https",
+          "kind": "return"
+        },
+        {
+          "order": 9,
+          "phase": "Resource Apply",
+          "from": "service",
+          "to": "arm_api",
+          "label": "GET readback state",
+          "protocol": "https",
+          "kind": "sync"
+        },
+        {
+          "order": 10,
+          "phase": "Resource Apply",
+          "from": "service",
+          "to": "provider",
+          "label": "Encoded state & diags",
+          "protocol": "internal",
+          "kind": "return"
+        },
+        {
+          "order": 11,
+          "phase": "Resource Apply",
+          "from": "provider",
+          "to": "tf_cli",
+          "label": "New resource state",
+          "protocol": "grpc",
+          "kind": "return"
+        }
+      ]
+    }
+  ]
+}

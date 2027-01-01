@@ -1,0 +1,671 @@
+{
+  "schema": "drawctl/ir/v1",
+  "metadata": {
+    "title": "terraform-google-kubernetes-engine Architecture",
+    "repo": "github.com/terraform-google-modules/terraform-google-kubernetes-engine",
+    "commit": "22bcab5eba6e92cc4f0cec135e1572e7e5a08df5"
+  },
+  "views": [
+    {
+      "type": "context",
+      "title": "System Context",
+      "nodes": [
+        {
+          "id": "platform_eng",
+          "label": "Platform Engineer",
+          "sublabel": "Terraform CLI / Cloud Build",
+          "role": "client",
+          "icon": "gcp:client",
+          "plane": "external"
+        },
+        {
+          "id": "gke_module",
+          "label": "terraform-google-kubernetes-engine",
+          "sublabel": "Root IaC Module",
+          "role": "boundary",
+          "icon": "terraform",
+          "plane": "control",
+          "provenance": ["main.tf", "cluster.tf", "firewall.tf", "networks.tf"]
+        },
+        {
+          "id": "cluster_core",
+          "label": "GKE Cluster Core",
+          "sublabel": "Standard, Private & Autopilot",
+          "role": "control",
+          "icon": "google_container_cluster",
+          "plane": "control",
+          "parent": "gke_module",
+          "provenance": ["cluster.tf", "modules/private-cluster/cluster.tf", "modules/beta-autopilot-private-cluster/cluster.tf"]
+        },
+        {
+          "id": "node_pools",
+          "label": "Node Pools & Addons",
+          "sublabel": "gke-node-pool, DNS & ip-masq",
+          "role": "worker",
+          "icon": "google_container_node_pool",
+          "plane": "data",
+          "parent": "gke_module",
+          "provenance": ["modules/gke-node-pool/main.tf", "dns.tf", "masq.tf"]
+        },
+        {
+          "id": "wi_binauth_fleet",
+          "label": "Identity, Fleet & BinAuthZ",
+          "sublabel": "Workload Identity & Attestors",
+          "role": "controller",
+          "icon": "google_gke_hub_membership",
+          "plane": "control",
+          "parent": "gke_module",
+          "provenance": ["modules/workload-identity/main.tf", "modules/fleet-membership/membership.tf", "modules/binary-authorization/main.tf"]
+        },
+        {
+          "id": "gcp_gke_api",
+          "label": "Google Kubernetes Engine",
+          "sublabel": "Control Plane & Fleet API",
+          "role": "external_system",
+          "icon": "gcp:gke",
+          "plane": "external"
+        },
+        {
+          "id": "gcp_vpc_api",
+          "label": "GCP VPC & Firewall",
+          "sublabel": "Subnetworks & Secondary Ranges",
+          "role": "external_system",
+          "icon": "gcp:vpc",
+          "plane": "external"
+        },
+        {
+          "id": "gcp_iam_kms",
+          "label": "Cloud IAM & KMS",
+          "sublabel": "Service Accounts & Crypto Keys",
+          "role": "kms",
+          "icon": "gcp:kms",
+          "plane": "external"
+        },
+        {
+          "id": "gcp_ops",
+          "label": "Cloud Logging & Monitoring",
+          "sublabel": "Cluster Telemetry & Audit",
+          "role": "observer",
+          "icon": "gcp:logs",
+          "plane": "external"
+        }
+      ],
+      "edges": [
+        {
+          "id": "eng_to_cluster",
+          "source": "platform_eng",
+          "target": "cluster_core",
+          "label": "terraform apply",
+          "protocol": "hcl",
+          "kind": "control"
+        },
+        {
+          "id": "cluster_to_nodes",
+          "source": "cluster_core",
+          "target": "node_pools",
+          "label": "Pool Config & CA",
+          "kind": "config"
+        },
+        {
+          "id": "cluster_to_wi",
+          "source": "cluster_core",
+          "target": "wi_binauth_fleet",
+          "label": "OIDC & Fleet Reg",
+          "kind": "control"
+        },
+        {
+          "id": "cluster_to_gke",
+          "source": "cluster_core",
+          "target": "gcp_gke_api",
+          "label": "Create Cluster",
+          "protocol": "https",
+          "kind": "control"
+        },
+        {
+          "id": "nodes_to_vpc",
+          "source": "node_pools",
+          "target": "gcp_vpc_api",
+          "label": "Subnets & FW",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "id": "wi_to_iam",
+          "source": "wi_binauth_fleet",
+          "target": "gcp_iam_kms",
+          "label": "IAM & KMS Keys",
+          "protocol": "iam",
+          "kind": "config"
+        },
+        {
+          "id": "cluster_to_ops",
+          "source": "cluster_core",
+          "target": "gcp_ops",
+          "label": "Logs & Metrics",
+          "protocol": "tls",
+          "kind": "observe"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "type": "containers",
+      "title": "GKE Module & Resource Planes",
+      "nodes": [
+        {
+          "id": "tf_caller",
+          "label": "Terraform Caller",
+          "sublabel": "Root & Submodule Inputs",
+          "role": "client",
+          "icon": "terraform",
+          "plane": "external"
+        },
+        {
+          "id": "fw_rules",
+          "label": "VPC Firewall Rules",
+          "sublabel": "google_compute_firewall",
+          "role": "ingress",
+          "icon": "google_compute_firewall",
+          "plane": "edge",
+          "provenance": ["firewall.tf"]
+        },
+        {
+          "id": "dns_masq",
+          "label": "kube-dns & ip-masq",
+          "sublabel": "kubernetes_config_map_v1",
+          "role": "gateway",
+          "icon": "k8s:cm",
+          "plane": "edge",
+          "provenance": ["dns.tf", "masq.tf"]
+        },
+        {
+          "id": "gke_cp",
+          "label": "GKE Control Plane",
+          "sublabel": "google_container_cluster",
+          "role": "control",
+          "icon": "google_container_cluster",
+          "plane": "control",
+          "provenance": ["cluster.tf"]
+        },
+        {
+          "id": "fleet_reg",
+          "label": "Fleet Membership",
+          "sublabel": "google_gke_hub_membership",
+          "role": "controller",
+          "icon": "google_gke_hub_membership",
+          "plane": "control",
+          "provenance": ["modules/fleet-membership/membership.tf"]
+        },
+        {
+          "id": "workload_id",
+          "label": "Workload Identity & SA",
+          "sublabel": "google_service_account",
+          "role": "controller",
+          "icon": "google_service_account",
+          "plane": "control",
+          "provenance": ["sa.tf", "modules/workload-identity/main.tf"]
+        },
+        {
+          "id": "pool_mgr",
+          "label": "GKE Node Pools",
+          "sublabel": "google_container_node_pool",
+          "role": "worker",
+          "icon": "google_container_node_pool",
+          "plane": "data",
+          "provenance": ["cluster.tf", "modules/gke-node-pool/main.tf"]
+        },
+        {
+          "id": "ksa_pods",
+          "label": "K8s Service Accounts",
+          "sublabel": "kubernetes_service_account_v1",
+          "role": "service",
+          "icon": "k8s:sa",
+          "plane": "data",
+          "provenance": ["modules/workload-identity/main.tf"]
+        },
+        {
+          "id": "kms_binauth",
+          "label": "BinAuthZ KMS Key",
+          "sublabel": "google_kms_crypto_key",
+          "role": "secret_store",
+          "icon": "google_kms_crypto_key",
+          "plane": "state",
+          "provenance": ["modules/binary-authorization/main.tf"]
+        },
+        {
+          "id": "subnet_data",
+          "label": "VPC Subnetworks",
+          "sublabel": "google_compute_subnetwork",
+          "role": "store",
+          "icon": "google_compute_subnetwork",
+          "plane": "state",
+          "provenance": ["networks.tf"]
+        },
+        {
+          "id": "cloud_obs",
+          "label": "Cloud Logging & Metrics",
+          "sublabel": "GKE Operations Suite",
+          "role": "observer",
+          "icon": "gcp:logs",
+          "plane": "observability",
+          "provenance": ["cluster.tf"]
+        }
+      ],
+      "edges": [
+        {
+          "id": "tf_to_fw",
+          "source": "tf_caller",
+          "target": "fw_rules",
+          "label": "Configure Rules",
+          "protocol": "hcl",
+          "kind": "control"
+        },
+        {
+          "id": "fw_to_cp",
+          "source": "fw_rules",
+          "target": "gke_cp",
+          "label": "Restrict Ingress",
+          "protocol": "tcp",
+          "kind": "config"
+        },
+        {
+          "id": "dns_to_pool",
+          "source": "dns_masq",
+          "target": "pool_mgr",
+          "label": "DNS & NAT Config",
+          "kind": "config"
+        },
+        {
+          "id": "cp_to_fleet",
+          "source": "gke_cp",
+          "target": "fleet_reg",
+          "label": "Register Cluster",
+          "protocol": "https",
+          "kind": "control"
+        },
+        {
+          "id": "cp_to_wi",
+          "source": "gke_cp",
+          "target": "workload_id",
+          "label": "OIDC Binding",
+          "protocol": "iam",
+          "kind": "config"
+        },
+        {
+          "id": "cp_to_pool",
+          "source": "gke_cp",
+          "target": "pool_mgr",
+          "label": "Manage Nodes",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "id": "wi_to_ksa",
+          "source": "workload_id",
+          "target": "ksa_pods",
+          "label": "Impersonate GSA",
+          "protocol": "oidc",
+          "kind": "config"
+        },
+        {
+          "id": "cp_to_kms",
+          "source": "gke_cp",
+          "target": "kms_binauth",
+          "label": "Attest & Sign",
+          "protocol": "kms",
+          "kind": "config"
+        },
+        {
+          "id": "pool_to_subnet",
+          "source": "pool_mgr",
+          "target": "subnet_data",
+          "label": "Attach Pod Ranges",
+          "kind": "data"
+        },
+        {
+          "id": "cp_to_obs",
+          "source": "gke_cp",
+          "target": "cloud_obs",
+          "label": "Export Telemetry",
+          "protocol": "tls",
+          "kind": "observe"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "type": "sequence",
+      "title": "GKE Provisioning Lifecycle",
+      "nodes": [
+        {
+          "id": "tf_cli",
+          "label": "Terraform",
+          "sublabel": "Root Module",
+          "role": "client",
+          "plane": "external"
+        },
+        {
+          "id": "iam_sa",
+          "label": "IAM & KMS",
+          "sublabel": "sa.tf & BinAuthZ",
+          "role": "secret_store",
+          "plane": "state",
+          "provenance": ["sa.tf", "modules/binary-authorization/main.tf"]
+        },
+        {
+          "id": "gke_cluster",
+          "label": "GKE Cluster",
+          "sublabel": "google_container_cluster",
+          "role": "control",
+          "plane": "control",
+          "provenance": ["cluster.tf"]
+        },
+        {
+          "id": "vpc_fw",
+          "label": "VPC Firewall",
+          "sublabel": "firewall.tf & networks.tf",
+          "role": "ingress",
+          "plane": "edge",
+          "provenance": ["firewall.tf", "networks.tf"]
+        },
+        {
+          "id": "node_pool",
+          "label": "Node Pools",
+          "sublabel": "google_container_node_pool",
+          "role": "worker",
+          "plane": "data",
+          "provenance": ["cluster.tf", "modules/gke-node-pool/main.tf"]
+        },
+        {
+          "id": "k8s_cfg",
+          "label": "K8s Addons",
+          "sublabel": "dns.tf & workload-identity",
+          "role": "service",
+          "plane": "data",
+          "provenance": ["dns.tf", "masq.tf", "modules/workload-identity/main.tf"]
+        }
+      ],
+      "edges": [],
+      "steps": [
+        {
+          "order": 1,
+          "phase": "Identity & Network",
+          "from": "tf_cli",
+          "to": "iam_sa",
+          "label": "Create node GSA & IAM bindings",
+          "protocol": "iam",
+          "kind": "control"
+        },
+        {
+          "order": 2,
+          "phase": "Identity & Network",
+          "from": "tf_cli",
+          "to": "vpc_fw",
+          "label": "Read subnetworks & create FW rules",
+          "protocol": "https",
+          "kind": "config"
+        },
+        {
+          "order": 3,
+          "phase": "Cluster Control Plane",
+          "from": "tf_cli",
+          "to": "gke_cluster",
+          "label": "Provision google_container_cluster",
+          "protocol": "https",
+          "kind": "sync"
+        },
+        {
+          "order": 4,
+          "phase": "Cluster Control Plane",
+          "from": "gke_cluster",
+          "to": "iam_sa",
+          "label": "Enable BinAuthZ & Workload Identity",
+          "protocol": "kms",
+          "kind": "config"
+        },
+        {
+          "order": 5,
+          "phase": "Cluster Control Plane",
+          "from": "gke_cluster",
+          "to": "tf_cli",
+          "label": "Endpoint, CA & fleet metadata",
+          "kind": "return"
+        },
+        {
+          "order": 6,
+          "phase": "Compute & Addons",
+          "from": "tf_cli",
+          "to": "node_pool",
+          "label": "Create autoscaled node pools",
+          "protocol": "https",
+          "kind": "control"
+        },
+        {
+          "order": 7,
+          "phase": "Compute & Addons",
+          "from": "node_pool",
+          "to": "gke_cluster",
+          "label": "Register nodes on VPC ranges",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "order": 8,
+          "phase": "Compute & Addons",
+          "from": "tf_cli",
+          "to": "k8s_cfg",
+          "label": "Apply kube-dns, ip-masq & KSA",
+          "protocol": "k8s",
+          "kind": "config"
+        },
+        {
+          "order": 9,
+          "phase": "Compute & Addons",
+          "from": "k8s_cfg",
+          "to": "gke_cluster",
+          "label": "Reconcile cluster add-on ConfigMaps",
+          "protocol": "https",
+          "kind": "data"
+        }
+      ]
+    },
+    {
+      "type": "deployment",
+      "title": "GCP VPC & GKE Deployment Topology",
+      "nodes": [
+        {
+          "id": "dep_user",
+          "label": "kubectl / CI Runner",
+          "sublabel": "Fleet Connect / IAM Auth",
+          "role": "client",
+          "icon": "gcp:client",
+          "plane": "external"
+        },
+        {
+          "id": "gcp_project",
+          "label": "GCP Host / Cluster Project",
+          "sublabel": "Shared VPC & IAM Boundary",
+          "role": "cloud",
+          "icon": "gcp:project",
+          "plane": "control",
+          "provenance": ["main.tf", "sa.tf"]
+        },
+        {
+          "id": "gcp_vpc",
+          "label": "Cluster VPC Network",
+          "sublabel": "Primary & Secondary IP Ranges",
+          "role": "vpc",
+          "icon": "gcp:vpc",
+          "plane": "data",
+          "parent": "gcp_project",
+          "provenance": ["networks.tf", "firewall.tf"]
+        },
+        {
+          "id": "cp_subnet",
+          "label": "Control Plane Subnet",
+          "sublabel": "Private Endpoint & Firewall",
+          "role": "subnet",
+          "icon": "gcp:subnet",
+          "plane": "edge",
+          "parent": "gcp_vpc",
+          "network_zone": "public",
+          "provenance": ["firewall.tf", "modules/private-cluster/networks.tf"]
+        },
+        {
+          "id": "dep_fw",
+          "label": "GKE Firewall Rules",
+          "sublabel": "google_compute_firewall",
+          "role": "ingress",
+          "icon": "google_compute_firewall",
+          "plane": "edge",
+          "parent": "cp_subnet",
+          "provenance": ["firewall.tf"]
+        },
+        {
+          "id": "dep_cluster",
+          "label": "GKE Control Plane",
+          "sublabel": "google_container_cluster",
+          "role": "control",
+          "icon": "google_container_cluster",
+          "plane": "control",
+          "parent": "cp_subnet",
+          "provenance": ["cluster.tf"]
+        },
+        {
+          "id": "node_subnet",
+          "label": "Private Worker Subnetwork",
+          "sublabel": "Pods & Services Secondary Ranges",
+          "role": "subnet",
+          "icon": "gcp:subnet",
+          "plane": "data",
+          "parent": "gcp_vpc",
+          "network_zone": "private",
+          "provenance": ["networks.tf"]
+        },
+        {
+          "id": "dep_pool",
+          "label": "Node Pools",
+          "sublabel": "google_container_node_pool",
+          "role": "worker",
+          "icon": "google_container_node_pool",
+          "plane": "data",
+          "parent": "node_subnet",
+          "provenance": ["cluster.tf", "modules/gke-node-pool/main.tf"]
+        },
+        {
+          "id": "dep_pods",
+          "label": "DNS / ip-masq / KSA",
+          "sublabel": "In-Cluster K8s Workloads",
+          "role": "service",
+          "icon": "k8s:pod",
+          "plane": "data",
+          "parent": "node_subnet",
+          "provenance": ["dns.tf", "masq.tf", "modules/workload-identity/main.tf"]
+        },
+        {
+          "id": "dep_fleet",
+          "label": "GKE Fleet Hub",
+          "sublabel": "google_gke_hub_membership",
+          "role": "controller",
+          "icon": "google_gke_hub_membership",
+          "plane": "control",
+          "parent": "node_subnet",
+          "provenance": ["modules/fleet-membership/membership.tf"]
+        },
+        {
+          "id": "dep_kms",
+          "label": "BinAuthZ KMS Key",
+          "sublabel": "google_kms_crypto_key",
+          "role": "secret_store",
+          "icon": "google_kms_crypto_key",
+          "plane": "state",
+          "provenance": ["modules/binary-authorization/main.tf"]
+        },
+        {
+          "id": "dep_iam",
+          "label": "Workload Identity SA",
+          "sublabel": "google_service_account",
+          "role": "iam",
+          "icon": "google_service_account",
+          "plane": "state",
+          "provenance": ["sa.tf", "modules/workload-identity/main.tf"]
+        },
+        {
+          "id": "dep_logs",
+          "label": "Cloud Logging & Monitoring",
+          "sublabel": "Control Plane & Node Logs",
+          "role": "observer",
+          "icon": "gcp:logs",
+          "plane": "observability",
+          "provenance": ["cluster.tf"]
+        }
+      ],
+      "edges": [
+        {
+          "id": "user_to_fw",
+          "source": "dep_user",
+          "target": "dep_fw",
+          "label": "HTTPS :443",
+          "protocol": "tls",
+          "kind": "data"
+        },
+        {
+          "id": "fw_to_cp",
+          "source": "dep_fw",
+          "target": "dep_cluster",
+          "label": "Master Authorized",
+          "protocol": "https",
+          "kind": "data"
+        },
+        {
+          "id": "cp_to_pool",
+          "source": "dep_cluster",
+          "target": "dep_pool",
+          "label": "Kubelet Control",
+          "protocol": "https",
+          "kind": "control"
+        },
+        {
+          "id": "pool_to_pods",
+          "source": "dep_pool",
+          "target": "dep_pods",
+          "label": "Schedule Pods",
+          "kind": "data"
+        },
+        {
+          "id": "cp_to_fleet",
+          "source": "dep_cluster",
+          "target": "dep_fleet",
+          "label": "Fleet Register",
+          "protocol": "grpc",
+          "kind": "control"
+        },
+        {
+          "id": "cp_to_kms",
+          "source": "dep_cluster",
+          "target": "dep_kms",
+          "label": "Attestor Verify",
+          "protocol": "kms",
+          "kind": "config"
+        },
+        {
+          "id": "pods_to_iam",
+          "source": "dep_pods",
+          "target": "dep_iam",
+          "label": "OIDC Token",
+          "protocol": "iam",
+          "kind": "config"
+        },
+        {
+          "id": "cp_to_logs",
+          "source": "dep_cluster",
+          "target": "dep_logs",
+          "label": "Audit Logs",
+          "protocol": "tls",
+          "kind": "observe"
+        }
+      ],
+      "steps": []
+    }
+  ]
+}

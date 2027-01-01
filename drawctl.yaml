@@ -1,0 +1,20 @@
+output: docs/architecture
+types:
+  - context
+  - containers
+  - sequence
+  - deployment
+extract:
+  exclude:
+    - "mocks/**"
+    - "testdata/**"
+    - "vendor/**"
+  terraform_detail: compact # compact | full
+llm:
+  provider: gemini
+  model: gemini-2.5-pro
+  # base_url: http://localhost:11434/v1
+sync:
+  prune: false
+check:
+  strict: true

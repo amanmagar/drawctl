@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package mocks.v1;
+
+service MockGatewayService {
+  rpc FakeCall (FakeRequest) returns (FakeResponse);
+}
+
+message FakeRequest {
+  string id = 1;
+}
+
+message FakeResponse {
+  bool ok = 1;
+}

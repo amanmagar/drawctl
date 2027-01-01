@@ -1,0 +1,650 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawctl" version="1.0">
+  <diagram id="context_1" name="System Context">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="930" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="drawctl_boundary" label="drawctl Static Binary (CGO_ENABLED=0)" data-model-id="drawctl_boundary" data-plane="control" data-provenance="[&#34;cmd/drawctl/main.go&#34;,&#34;internal/cli&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="boundary" data-source-label="drawctl Static Binary (CGO_ENABLED=0)">
+          <mxCell style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=8;pointerEvents=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="350" y="220" width="320" height="330" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dev_architect" label="Engineer / Architect&#xA;CLI, Draw.io Desktop &amp; PRs" data-model-id="dev_architect" data-plane="external" data-repo="github.com/amanmagar/drawctl" data-role="client" data-source-label="Engineer / Architect&#xA;CLI, Draw.io Desktop &amp; PRs">
+          <mxCell style="rounded=1;arcSize=16;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="250" y="40" width="210" height="80" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="ai_agent" label="AI Coding Agent&#xA;SKILL.md (Zero Extra API Key)" data-model-id="ai_agent" data-plane="external" data-repo="github.com/amanmagar/drawctl" data-role="client" data-source-label="AI Coding Agent&#xA;SKILL.md (Zero Extra API Key)">
+          <mxCell style="rounded=1;arcSize=16;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="540" y="40" width="240" height="80" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="drawctl_cli" label="drawctl CLI &amp; Core Engine&#xA;extract, render, generate, sync, check, version" data-model-id="drawctl_cli" data-plane="control" data-provenance="[&#34;cmd/drawctl/main.go&#34;,&#34;internal/cli&#34;,&#34;pkg/config&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="service" data-source-label="drawctl CLI &amp; Core Engine&#xA;extract, render, generate, sync, check, version">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="drawctl_boundary">
+            <mxGeometry x="30" y="210" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="skill_manifest" label="Agent Plugin &amp; Skill&#xA;plugin.json + skills/drawctl/SKILL.md" data-model-id="skill_manifest" data-plane="edge" data-provenance="[&#34;plugin.json&#34;,&#34;skills/drawctl/SKILL.md&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="gateway" data-source-label="Agent Plugin &amp; Skill&#xA;plugin.json + skills/drawctl/SKILL.md">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="drawctl_boundary">
+            <mxGeometry x="30" y="50" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="git_registries" label="Git &amp; IaC Registries&#xA;GitHub, GitLab, Terraform &amp; OpenTofu" data-model-id="git_registries" data-plane="external" data-repo="github.com/amanmagar/drawctl" data-role="external" data-source-label="Git &amp; IaC Registries&#xA;GitHub, GitLab, Terraform &amp; OpenTofu">
+          <mxCell style="rounded=1;arcSize=16;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="40" y="650" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="llm_apis" label="LLM Providers (Optional)&#xA;Gemini, Anthropic, OpenAI, Ollama" data-model-id="llm_apis" data-plane="external" data-repo="github.com/amanmagar/drawctl" data-role="external" data-source-label="LLM Providers (Optional)&#xA;Gemini, Anthropic, OpenAI, Ollama">
+          <mxCell style="rounded=1;arcSize=16;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="380" y="660" width="260" height="80" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="diagram_artifacts" label="Editable Artifacts&#xA;.drawio &amp; self-rendered .drawio.svg" data-model-id="diagram_artifacts" data-plane="state" data-provenance="[&#34;pkg/render&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="store" data-source-label="Editable Artifacts&#xA;.drawio &amp; self-rendered .drawio.svg">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="720" y="650" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="ctx_dev_cli" label="Run commands / CI" data-kind="control" data-model-id="ctx_dev_cli" data-source-label="Run commands / CI">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.524;exitY=1;exitDx=0;exitDy=0;entryX=0.077;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dev_architect" target="drawctl_cli">
+            <mxGeometry x="-0.543" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="360" y="410"/>
+                <mxPoint x="400" y="410"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="ctx_agent_skill" label="Load SKILL.md" data-kind="config" data-model-id="ctx_agent_skill" data-source-label="Load SKILL.md">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ai_agent" target="skill_manifest">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="660" y="200"/>
+                <mxPoint x="510" y="200"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="ctx_skill_cli" label="Invoke extract/render" data-kind="control" data-model-id="ctx_skill_cli" data-source-label="Invoke extract/render">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.923;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="skill_manifest" target="drawctl_cli">
+            <mxGeometry x="0.111" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="510" y="400"/>
+                <mxPoint x="620" y="400"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="ctx_cli_git" label="Shallow fetch (https)" data-kind="data" data-model-id="ctx_cli_git" data-protocol="https" data-source-label="Shallow fetch (https)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.077;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="drawctl_cli" target="git_registries">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="400" y="590"/>
+                <mxPoint x="170" y="590"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="ctx_cli_llm" label="Synthesize IR (https)" data-kind="async" data-model-id="ctx_cli_llm" data-protocol="https" data-source-label="Synthesize IR (https)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#82b366;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="drawctl_cli" target="llm_apis">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="ctx_cli_out" label="Write XML + SVG" data-kind="data" data-model-id="ctx_cli_out" data-source-label="Write XML + SVG">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.923;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="drawctl_cli" target="diagram_artifacts">
+            <mxGeometry x="0.056" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="620" y="590"/>
+                <mxPoint x="850" y="590"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="legend_box" value="Legend" style="swimlane;fontStyle=1;startSize=24;fillColor=#ffffff;strokeColor=#999999;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="790" width="600" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_boundary" value="Boundary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_client" value="Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_external" value="External" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_gateway" value="Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="430" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_service" value="Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_store" value="Store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="containers_2" name="CLI &amp; Core Pipeline">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1670" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="lane_edge" label="CLI Entrypoint &amp; Config" data-model-id="lane_edge" data-plane="edge" data-provenance="[&#34;cmd/drawctl/main.go&#34;,&#34;internal/cli&#34;,&#34;pkg/config&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="ingress" data-source-label="CLI Entrypoint &amp; Config">
+          <mxCell style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=8;pointerEvents=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="460" y="210" width="760" height="170" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="lane_control" label="Extraction &amp; Synthesis" data-model-id="lane_control" data-plane="control" data-provenance="[&#34;pkg/extract&#34;,&#34;pkg/facts&#34;,&#34;pkg/synth&#34;,&#34;pkg/ir&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="controller" data-source-label="Extraction &amp; Synthesis">
+          <mxCell style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=8;pointerEvents=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="470" width="730" height="330" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="lane_data" label="Layout, Icons &amp; Geometry" data-model-id="lane_data" data-plane="data" data-provenance="[&#34;pkg/layout&#34;,&#34;pkg/geometry&#34;,&#34;pkg/icons&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="worker" data-source-label="Layout, Icons &amp; Geometry">
+          <mxCell style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=8;pointerEvents=0;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="870" y="470" width="760" height="330" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="lane_state" label="Render &amp; Reconciliation" data-model-id="lane_state" data-plane="state" data-provenance="[&#34;pkg/render&#34;,&#34;pkg/syncer&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="store" data-source-label="Render &amp; Reconciliation">
+          <mxCell style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=8;pointerEvents=0;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="260" y="890" width="740" height="170" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="lane_obs" label="Verification &amp; Drift Gate" data-model-id="lane_obs" data-plane="observability" data-provenance="[&#34;pkg/check&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="observer" data-source-label="Verification &amp; Drift Gate">
+          <mxCell style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=8;pointerEvents=0;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="1100" y="890" width="320" height="170" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="cli_caller" label="Terminal / CI / Agent&#xA;Flags, ENV &amp; drawctl.yaml" data-model-id="cli_caller" data-plane="external" data-repo="github.com/amanmagar/drawctl" data-role="client" data-source-label="Terminal / CI / Agent&#xA;Flags, ENV &amp; drawctl.yaml">
+          <mxCell style="rounded=1;arcSize=16;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="730" y="40" width="210" height="80" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="cmd_dispatch" label="internal/cli + cmd/drawctl&#xA;extract, render, generate, sync, check, version" data-model-id="cmd_dispatch" data-plane="edge" data-provenance="[&#34;cmd/drawctl/main.go&#34;,&#34;internal/cli&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="gateway" data-source-label="internal/cli + cmd/drawctl&#xA;extract, render, generate, sync, check, version">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="lane_edge">
+            <mxGeometry x="30" y="50" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="cfg_loader" label="pkg/config&#xA;5-layer precedence &amp; strict YAML" data-model-id="cfg_loader" data-plane="edge" data-provenance="[&#34;pkg/config&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="controller" data-source-label="pkg/config&#xA;5-layer precedence &amp; strict YAML">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="lane_edge">
+            <mxGeometry x="470" y="50" width="260" height="80" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="extractor_pkg" label="pkg/extract + pkg/facts&#xA;Go/TS/Proto/Docker/K8s/TF + remote URLs" data-model-id="extractor_pkg" data-plane="control" data-provenance="[&#34;pkg/extract&#34;,&#34;pkg/facts&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="service" data-source-label="pkg/extract + pkg/facts&#xA;Go/TS/Proto/Docker/K8s/TF + remote URLs">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="lane_control">
+            <mxGeometry x="30" y="50" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="synth_pkg" label="pkg/synth&#xA;Compaction, LLM adapters &amp; 2-turn repair" data-model-id="synth_pkg" data-plane="control" data-provenance="[&#34;pkg/synth&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="controller" data-source-label="pkg/synth&#xA;Compaction, LLM adapters &amp; 2-turn repair">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="lane_control">
+            <mxGeometry x="440" y="50" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="ir_pkg" label="pkg/ir&#xA;drawctl/ir/v1 schema &amp; provenance gate" data-model-id="ir_pkg" data-plane="control" data-provenance="[&#34;pkg/ir&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="controller" data-source-label="pkg/ir&#xA;drawctl/ir/v1 schema &amp; provenance gate">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="lane_control">
+            <mxGeometry x="30" y="210" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="layout_pkg" label="pkg/layout&#xA;4 view solvers &amp; orthogonal router" data-model-id="layout_pkg" data-plane="data" data-provenance="[&#34;pkg/layout&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="worker" data-source-label="pkg/layout&#xA;4 view solvers &amp; orthogonal router">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="lane_data">
+            <mxGeometry x="30" y="50" width="260" height="80" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="icons_pkg" label="pkg/icons&#xA;AWS4, Azure2, GCP, K8s, TF stencils" data-model-id="icons_pkg" data-plane="data" data-provenance="[&#34;pkg/icons&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="service" data-source-label="pkg/icons&#xA;AWS4, Azure2, GCP, K8s, TF stencils">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#82b366;fontSize=12;" vertex="1" parent="lane_data">
+            <mxGeometry x="470" y="50" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="geometry_pkg" label="pkg/geometry&#xA;Rect, LabelRect &amp; overlap validator" data-model-id="geometry_pkg" data-plane="data" data-provenance="[&#34;pkg/geometry&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="worker" data-source-label="pkg/geometry&#xA;Rect, LabelRect &amp; overlap validator">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="lane_data">
+            <mxGeometry x="30" y="210" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="render_pkg" label="pkg/render&#xA;Pure-Go .drawio &amp; .drawio.svg I/O" data-model-id="render_pkg" data-plane="state" data-provenance="[&#34;pkg/render&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="store" data-source-label="pkg/render&#xA;Pure-Go .drawio &amp; .drawio.svg I/O">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="lane_state">
+            <mxGeometry x="30" y="50" width="260" height="80" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="sync_pkg" label="pkg/syncer&#xA;Preserve layout, staging &amp; stale flags" data-model-id="sync_pkg" data-plane="state" data-provenance="[&#34;pkg/syncer&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="service" data-source-label="pkg/syncer&#xA;Preserve layout, staging &amp; stale flags">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="lane_state">
+            <mxGeometry x="450" y="50" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="check_pkg" label="pkg/check&#xA;Offline provenance &amp; git-churn check" data-model-id="check_pkg" data-plane="observability" data-provenance="[&#34;pkg/check&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="observer" data-source-label="pkg/check&#xA;Offline provenance &amp; git-churn check">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="lane_obs">
+            <mxGeometry x="30" y="50" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="c_caller_cli" label="Invoke subcommand" data-kind="control" data-model-id="c_caller_cli" data-source-label="Invoke subcommand">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.524;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cli_caller" target="cmd_dispatch">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="840" y="190"/>
+                <mxPoint x="620" y="190"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="c_cli_cfg" label="Load layered config" data-kind="config" data-model-id="c_cli_cfg" data-source-label="Load layered config">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.556;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmd_dispatch" target="cfg_loader">
+            <mxGeometry x="-0.158" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="840" y="310"/>
+                <mxPoint x="840" y="300"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="c_cli_ext" label="extract" data-kind="data" data-model-id="c_cli_ext" data-source-label="extract">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmd_dispatch" target="extractor_pkg">
+            <mxGeometry x="0.017" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="620" y="440"/>
+                <mxPoint x="200" y="440"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="c_ext_synth" label="RepoFacts JSON" data-kind="data" data-model-id="c_ext_synth" data-source-label="RepoFacts JSON">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.556;exitDx=0;exitDy=0;entryX=0;entryY=0.556;entryDx=0;entryDy=0;" edge="1" parent="1" source="extractor_pkg" target="synth_pkg">
+            <mxGeometry x="0.067" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="c_synth_ir" label="Validate IR" data-kind="control" data-model-id="c_synth_ir" data-source-label="Validate IR">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.077;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="synth_pkg" target="ir_pkg">
+            <mxGeometry x="0.017" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="610" y="650"/>
+                <mxPoint x="90" y="650"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="c_ir_layout" label="Validated views" data-kind="data" data-model-id="c_ir_layout" data-source-label="Validated views">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.923;exitY=0;exitDx=0;exitDy=0;entryX=0.077;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="ir_pkg" target="layout_pkg">
+            <mxGeometry x="-0.043" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="310" y="660"/>
+                <mxPoint x="920" y="660"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="c_layout_icons" label="Resolve icon specs" data-kind="config" data-model-id="c_layout_icons" data-source-label="Resolve icon specs">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.556;entryDx=0;entryDy=0;" edge="1" parent="1" source="layout_pkg" target="icons_pkg">
+            <mxGeometry x="-0.158" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1250" y="560"/>
+                <mxPoint x="1250" y="570"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="c_layout_geom" label="Verify 0 overlaps" data-kind="control" data-model-id="c_layout_geom" data-source-label="Verify 0 overlaps">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.923;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="layout_pkg" target="geometry_pkg">
+            <mxGeometry x="-0.053" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1140" y="640"/>
+                <mxPoint x="1030" y="640"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="c_geom_render" label="SolvedWorkbook" data-kind="data" data-model-id="c_geom_render" data-source-label="SolvedWorkbook">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="geometry_pkg" target="render_pkg">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1030" y="860"/>
+                <mxPoint x="420" y="860"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="c_render_sync" label="DecodedWorkbook" data-kind="data" data-model-id="c_render_sync" data-source-label="DecodedWorkbook">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.556;entryDx=0;entryDy=0;" edge="1" parent="1" source="render_pkg" target="sync_pkg">
+            <mxGeometry x="-0.176" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="630" y="1000"/>
+                <mxPoint x="630" y="990"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="c_render_check" label="Read provenance" data-kind="observe" data-model-id="c_render_check" data-source-label="Read provenance">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d6b656;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.556;entryDx=0;entryDy=0;" edge="1" parent="1" source="render_pkg" target="check_pkg">
+            <mxGeometry x="0.507" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="570" y="960"/>
+                <mxPoint x="570" y="920"/>
+                <mxPoint x="1110" y="920"/>
+                <mxPoint x="1110" y="990"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="legend_box" value="Legend" style="swimlane;fontStyle=1;startSize=24;fillColor=#ffffff;strokeColor=#999999;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1110" width="600" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_client" value="Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_controller" value="Controller" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_gateway" value="Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_ingress" value="Ingress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="430" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_observer" value="Observer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_service" value="Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_store" value="Store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_worker" value="Worker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="430" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="sequence_3" name="Generate, Sync &amp; Check Lifecycle">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1660" pageHeight="990" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="phase_1" value="1. Extract &amp; Synthesize" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#dee2e6;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="130" width="1600" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="phase_2" value="2. Layout &amp; Dual Render" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#dee2e6;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="380" width="1600" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="phase_3" value="3. Offline CI Check" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#dee2e6;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="600" width="1600" height="200" as="geometry"/>
+        </mxCell>
+        <object id="seq_user" label="CLI / CI / Agent" data-model-id="seq_user" data-plane="external" data-repo="github.com/amanmagar/drawctl" data-role="client" data-source-label="CLI / CI / Agent">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+            <mxGeometry x="40" y="40" width="160" height="780" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="seq_extract" label="pkg/extract&#xA;Facts &amp; secret redlines" data-model-id="seq_extract" data-plane="control" data-provenance="[&#34;pkg/extract&#34;,&#34;pkg/facts&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="service" data-source-label="pkg/extract&#xA;Facts &amp; secret redlines">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#9673a6;" vertex="1" parent="1">
+            <mxGeometry x="320" y="40" width="160" height="780" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="seq_synth" label="pkg/synth + pkg/ir&#xA;Synthesize &amp; validate" data-model-id="seq_synth" data-plane="control" data-provenance="[&#34;pkg/synth&#34;,&#34;pkg/ir&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="controller" data-source-label="pkg/synth + pkg/ir&#xA;Synthesize &amp; validate">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+            <mxGeometry x="600" y="40" width="160" height="780" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="seq_layout" label="pkg/layout + geometry&#xA;Solve &amp; route edges" data-model-id="seq_layout" data-plane="data" data-provenance="[&#34;pkg/layout&#34;,&#34;pkg/geometry&#34;,&#34;pkg/icons&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="worker" data-source-label="pkg/layout + geometry&#xA;Solve &amp; route edges">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+            <mxGeometry x="880" y="40" width="160" height="780" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="seq_render" label="pkg/render + syncer&#xA;.drawio &amp; .drawio.svg" data-model-id="seq_render" data-plane="state" data-provenance="[&#34;pkg/render&#34;,&#34;pkg/syncer&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="store" data-source-label="pkg/render + syncer&#xA;.drawio &amp; .drawio.svg">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+            <mxGeometry x="1160" y="40" width="160" height="780" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="seq_check" label="pkg/check&#xA;Zero-LLM drift gate" data-model-id="seq_check" data-plane="observability" data-provenance="[&#34;pkg/check&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="observer" data-source-label="pkg/check&#xA;Zero-LLM drift gate">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+            <mxGeometry x="1440" y="40" width="160" height="780" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="seq_user_act_1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="110" y="170" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq_extract_act_2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="390" y="170" width="20" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq_synth_act_3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="670" y="230" width="20" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq_user_act_4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="110" y="540" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq_synth_act_5" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="670" y="420" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq_layout_act_6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="950" y="420" width="20" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq_render_act_7" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="480" width="20" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq_render_act_8" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="700" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq_check_act_9" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="640" width="20" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq_user_act_10" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="110" y="640" width="20" height="140" as="geometry"/>
+        </mxCell>
+        <object id="step_1" label="extract [path|url]" data-kind="sync" data-model-id="step_1" data-source-label="extract [path|url]">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.1795;exitDx=0;exitDy=0;entryX=0.5;entryY=0.1795;entryDx=0;entryDy=0;" edge="1" parent="1" source="seq_user" target="seq_extract">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="120" y="180"/>
+                <mxPoint x="400" y="180"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_2" label="RepoFacts (drawctl/facts/v1)" data-kind="data" data-model-id="step_2" data-source-label="RepoFacts (drawctl/facts/v1)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.2564;exitDx=0;exitDy=0;entryX=0.5;entryY=0.2564;entryDx=0;entryDy=0;" edge="1" parent="1" source="seq_extract" target="seq_synth">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="400" y="240"/>
+                <mxPoint x="680" y="240"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_3" label="Validate IR (up to 2 repair turns)" data-kind="control" data-model-id="step_3" data-source-label="Validate IR (up to 2 repair turns)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.3333;exitDx=0;exitDy=0;entryX=0.5;entryY=0.3846;entryDx=0;entryDy=0;" edge="1" parent="1" source="seq_synth" target="seq_synth">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="680" y="300"/>
+                <mxPoint x="740" y="300"/>
+                <mxPoint x="740" y="340"/>
+                <mxPoint x="680" y="340"/>
+              </Array>
+              <mxPoint x="60" y="0" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_4" label="Validated DiagramIR" data-kind="sync" data-model-id="step_4" data-source-label="Validated DiagramIR">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="seq_synth" target="seq_layout">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="680" y="430"/>
+                <mxPoint x="960" y="430"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_5" label="SolvedWorkbook (0 overlaps)" data-kind="data" data-model-id="step_5" data-source-label="SolvedWorkbook (0 overlaps)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.5769;exitDx=0;exitDy=0;entryX=0.5;entryY=0.5769;entryDx=0;entryDy=0;" edge="1" parent="1" source="seq_layout" target="seq_render">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="960" y="490"/>
+                <mxPoint x="1240" y="490"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_6" label="Emit .drawio + .drawio.svg" data-kind="return" data-model-id="step_6" data-source-label="Emit .drawio + .drawio.svg">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#333333;strokeWidth=1.5;endArrow=open;endFill=0;endSize=7;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.6538;exitDx=0;exitDy=0;entryX=0.5;entryY=0.6538;entryDx=0;entryDy=0;" edge="1" parent="1" source="seq_render" target="seq_user">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1240" y="550"/>
+                <mxPoint x="120" y="550"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_7" label="check --repo . --strict" data-kind="sync" data-model-id="step_7" data-source-label="check --repo . --strict">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.7821;exitDx=0;exitDy=0;entryX=0.5;entryY=0.7821;entryDx=0;entryDy=0;" edge="1" parent="1" source="seq_user" target="seq_check">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="120" y="650"/>
+                <mxPoint x="1520" y="650"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_8" label="Decode embedded mxfile" data-kind="observe" data-model-id="step_8" data-source-label="Decode embedded mxfile">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#d6b656;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.859;exitDx=0;exitDy=0;entryX=0.5;entryY=0.859;entryDx=0;entryDy=0;" edge="1" parent="1" source="seq_check" target="seq_render">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1520" y="710"/>
+                <mxPoint x="1240" y="710"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="step_9" label="Exit 0 (clean) | 1 (drift)" data-kind="return" data-model-id="step_9" data-source-label="Exit 0 (clean) | 1 (drift)">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#333333;strokeWidth=1.5;endArrow=open;endFill=0;endSize=7;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.9359;exitDx=0;exitDy=0;entryX=0.5;entryY=0.9359;entryDx=0;entryDy=0;" edge="1" parent="1" source="seq_check" target="seq_user">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1520" y="770"/>
+                <mxPoint x="120" y="770"/>
+              </Array>
+              <mxPoint x="0" y="-10" as="offset"/>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="legend_box" value="Legend" style="swimlane;fontStyle=1;startSize=24;fillColor=#ffffff;strokeColor=#999999;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="850" width="600" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_client" value="Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_controller" value="Controller" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_observer" value="Observer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_service" value="Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="430" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_store" value="Store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_worker" value="Worker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="deployment_4" name="Build, Distribution &amp; CI Topology">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="740" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="gh_repo" label="GitHub Repo (amanmagar/drawctl)" data-model-id="gh_repo" data-plane="edge" data-provenance="[&#34;go.mod&#34;,&#34;plugin.json&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="zone" data-source-label="GitHub Repo (amanmagar/drawctl)">
+          <mxCell style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=8;pointerEvents=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;dashed=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="40" width="660" height="170" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dev_machine" label="Developer / CI Runner" data-model-id="dev_machine" data-plane="data" data-provenance="[&#34;cmd/drawctl/main.go&#34;,&#34;drawctl.yaml&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="cluster" data-source-label="Developer / CI Runner">
+          <mxCell style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=8;pointerEvents=0;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="210" y="310" width="320" height="500" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="gh_ci" label="GitHub Actions CI&#xA;ci.yml: test, race, lint, govulncheck" data-model-id="gh_ci" data-plane="control" data-provenance="[&#34;.github/workflows/ci.yml&#34;,&#34;.golangci.yml&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="controller" data-source-label="GitHub Actions CI&#xA;ci.yml: test, race, lint, govulncheck">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="gh_repo">
+            <mxGeometry x="30" y="50" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="gh_release" label="GoReleaser Pipeline&#xA;release.yml + .goreleaser.yaml (v* tags)" data-model-id="gh_release" data-plane="data" data-provenance="[&#34;.github/workflows/release.yml&#34;,&#34;.goreleaser.yaml&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="worker" data-source-label="GoReleaser Pipeline&#xA;release.yml + .goreleaser.yaml (v* tags)">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="gh_repo">
+            <mxGeometry x="370" y="50" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="static_bin" label="drawctl Static Binary&#xA;CGO_ENABLED=0 (linux/darwin/windows)" data-model-id="static_bin" data-plane="data" data-provenance="[&#34;cmd/drawctl/main.go&#34;,&#34;internal/cli&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="service" data-source-label="drawctl Static Binary&#xA;CGO_ENABLED=0 (linux/darwin/windows)">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#82b366;fontSize=12;" vertex="1" parent="dev_machine">
+            <mxGeometry x="30" y="220" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="agent_skill" label="Bundled Agent Plugin&#xA;plugin.json + skills/drawctl/SKILL.md" data-model-id="agent_skill" data-plane="edge" data-provenance="[&#34;plugin.json&#34;,&#34;skills/drawctl/SKILL.md&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="gateway" data-source-label="Bundled Agent Plugin&#xA;plugin.json + skills/drawctl/SKILL.md">
+          <mxCell style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="dev_machine">
+            <mxGeometry x="30" y="50" width="260" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="repo_docs" label="Repository Artifacts&#xA;drawctl.yaml &amp; docs/architecture.*" data-model-id="repo_docs" data-plane="state" data-provenance="[&#34;drawctl.yaml&#34;,&#34;docs/commands.md&#34;,&#34;docs/usage.md&#34;]" data-repo="github.com/amanmagar/drawctl" data-role="store" data-source-label="Repository Artifacts&#xA;drawctl.yaml &amp; docs/architecture.*">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="dev_machine">
+            <mxGeometry x="30" y="390" width="260" height="80" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dep_ci_bin" label="Verify build &amp; check --strict" data-kind="observe" data-model-id="dep_ci_bin" data-source-label="Verify build &amp; check --strict">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d6b656;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.077;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="gh_ci" target="static_bin">
+            <mxGeometry x="-0.463" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="200" y="510"/>
+                <mxPoint x="260" y="510"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="dep_rel_bin" label="Publish archives + checksums" data-kind="data" data-model-id="dep_rel_bin" data-source-label="Publish archives + checksums">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.923;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="gh_release" target="static_bin">
+            <mxGeometry x="-0.463" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="540" y="510"/>
+                <mxPoint x="480" y="510"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="dep_skill_bin" label="Exec on PATH" data-kind="control" data-model-id="dep_skill_bin" data-source-label="Exec on PATH">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="agent_skill" target="static_bin">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="dep_bin_docs" label="Emit &amp; check artifacts" data-kind="data" data-model-id="dep_bin_docs" data-source-label="Emit &amp; check artifacts">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=#1f2328;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="static_bin" target="repo_docs">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="legend_box" value="Legend" style="swimlane;fontStyle=1;startSize=24;fillColor=#ffffff;strokeColor=#999999;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="860" width="600" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_cluster" value="Cluster" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_controller" value="Controller" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_gateway" value="Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_service" value="Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="430" y="30" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_store" value="Store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="10" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_worker" value="Worker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="150" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_item_zone" value="Zone" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontColor=#1f2328;fontSize=11;" vertex="1" parent="legend_box">
+          <mxGeometry x="290" y="60" width="120" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

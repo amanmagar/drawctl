@@ -1,0 +1,61 @@
+services:
+  gateway:
+    image: ghcr.io/acme/gateway:v1.2.0
+    ports:
+      - "8080:8080"
+      - target: 8443
+        published: 8443
+        protocol: tcp
+    networks:
+      - edge
+      - backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    secrets:
+      - jwt_signing_key
+      - source: db_password
+        target: /run/secrets/db_password
+
+  worker:
+    image: ghcr.io/acme/worker:v1.2.0
+    networks:
+      backend:
+        aliases:
+          - job-worker
+    depends_on:
+      - postgres
+      - redis
+    secrets:
+      - db_password
+
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    networks:
+      - backend
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    secrets:
+      - db_password
+
+  redis:
+    image: redis:7-alpine
+    networks:
+      - backend
+
+networks:
+  edge: {}
+  backend: {}
+
+volumes:
+  pgdata: {}
+
+secrets:
+  jwt_signing_key:
+    external: true
+  db_password:
+    file: ./secrets/db_password.txt

@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package common.v1;
+
+option go_package = "github.com/acme/protorepo/gen/common/v1;commonv1";
+
+message JobID {
+  string value = 1;
+}
+
+message Event {
+  message Metadata {
+    string trace_id = 1;
+  }
+
+  string id = 1;
+  Metadata metadata = 2;
+}

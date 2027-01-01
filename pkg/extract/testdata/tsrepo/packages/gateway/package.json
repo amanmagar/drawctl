@@ -1,0 +1,13 @@
+{
+  "name": "@acme/gateway",
+  "version": "0.2.0",
+  "bin": {
+    "gateway-cli": "dist/cli.js"
+  },
+  "scripts": {
+    "start": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@acme/shared": "*"
+  }
+}

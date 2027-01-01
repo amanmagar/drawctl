@@ -1,0 +1,31 @@
+# drawctl
+
+> Pure-Go (`CGO_ENABLED=0`), MIT-licensed CLI, Go library, and agent plugin for generating, rendering, syncing, and drift-checking editable Draw.io (`.drawio` and `.drawio.svg`) systems and cloud/IaC architecture diagrams.
+
+Module: `github.com/amanmagar/drawctl`
+
+## Documentation
+
+- [README.md](README.md): Overview, badges, installation, showcase previews, and CLI summary
+- [docs/usage.md](docs/usage.md): End-to-end workflows (Agent Plugin, headless CI/BYOK, IR authoring, full `node.icon` cloud/IaC catalog, Day-2 `sync` and `check`)
+- [docs/commands.md](docs/commands.md): Full CLI commands, flags, `drawctl.yaml` schema, environment variables, stream contract, and exit codes
+- [skills/drawctl/SKILL.md](skills/drawctl/SKILL.md): Zero-API-key AI coding agent workflow (`extract` -> IR JSON -> `render` / `sync` -> `check`)
+- [SPEC.md](SPEC.md): Architecture specification, test seams, and roadmap
+- [CONTRIBUTING.md](CONTRIBUTING.md): Contributor setup, architecture map, and hard redlines
+- [examples/README.md](examples/README.md): Real-world showcase diagrams (AWS EKS, GCP GKE, Azure AVM VNet, Hugo, `terraform-provider-azurerm`)
+- [docs/architecture.drawio.svg](docs/architecture.drawio.svg): `drawctl` self-architecture diagram (verified in CI with `drawctl check --strict`)
+
+## Key Packages
+
+- `github.com/amanmagar/drawctl/cmd/drawctl`: CLI binary entrypoint
+- `github.com/amanmagar/drawctl/pkg/config`: Layered YAML / env / flag configuration
+- `github.com/amanmagar/drawctl/pkg/extract`: Local, GitHub, GitLab, Terraform Registry, and OpenTofu Registry extraction (Go, TS, Proto, Docker, K8s, Terraform `.tf`)
+- `github.com/amanmagar/drawctl/pkg/facts`: `drawctl/facts/v1` schema types
+- `github.com/amanmagar/drawctl/pkg/ir`: `drawctl/ir/v1` schema and validation
+- `github.com/amanmagar/drawctl/pkg/icons`: AWS4, Azure2, GCP, Kubernetes, Terraform, Helm, Karpenter, and Cloudflare stencils
+- `github.com/amanmagar/drawctl/pkg/geometry`: Computational-geometry bounds and validator
+- `github.com/amanmagar/drawctl/pkg/layout`: `context`, `containers`, `sequence`, and `deployment` layout solvers and orthogonal edge router
+- `github.com/amanmagar/drawctl/pkg/render`: Pure-Go `.drawio` XML and self-rendered `.drawio.svg` emitters and readers
+- `github.com/amanmagar/drawctl/pkg/syncer`: Layout-preserving diagram reconciler
+- `github.com/amanmagar/drawctl/pkg/check`: Zero-LLM provenance and drift checker
+- `github.com/amanmagar/drawctl/pkg/synth`: LLM synthesis, large-repo prompt compaction, and 2-turn repair loop

@@ -1,0 +1,7 @@
+services:
+  metrics:
+    image: prom/prometheus:v2.52.0
+    ports:
+      - "9090:9090"
+    networks:
+      - backend
