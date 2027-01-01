@@ -69,7 +69,7 @@ jobs:
           go-version: "stable"
 
       - name: Run golangci-lint
-        uses: golangci/golangci-lint-action@v7
+        uses: golangci/golangci-lint-action@v10
         with:
           version: v2.1
 
