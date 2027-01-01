@@ -1,0 +1,77 @@
+name: Bug report
+description: Report a bug, crash, incorrect diagram layout, or extraction issue in drawctl
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! **Never paste secrets, API keys, `.env` contents, or private `.tfstate`/`.tfvars` data.**
+        For security vulnerabilities, use the private reporting link instead of a public issue.
+
+  - type: input
+    id: version
+    attributes:
+      label: drawctl version
+      description: Output of `drawctl version`
+      placeholder: "drawctl v0.1.0 (commit: ..., go: go1.25.x, platform: darwin/arm64)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - macOS (arm64)
+        - macOS (amd64)
+        - Linux (amd64)
+        - Linux (arm64)
+        - Windows (amd64)
+        - Windows (arm64)
+    validations:
+      required: true
+
+  - type: input
+    id: command
+    attributes:
+      label: Command run
+      description: Exact `drawctl` command and flags invoked (redact private paths or tokens)
+      placeholder: "drawctl extract https://github.com/org/repo -o facts.json"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: input_source
+    attributes:
+      label: Input source
+      options:
+        - Local directory
+        - GitHub URL
+        - GitLab URL
+        - Terraform Registry URL
+        - OpenTofu Registry URL
+        - Existing .drawio / .drawio.svg / IR JSON
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include stderr output, exit code, or error message (no secrets!)
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal IR / diagram snippet (optional)
+      description: Paste a minimal redacted `drawctl/ir/v1` JSON or fixture snippet that reproduces the problem. Never paste secrets.
+      render: json

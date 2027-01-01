@@ -50,6 +50,15 @@ go test -race -shuffle=on -count=1 ./...
 - **Portable provenance:** Emit only repo-relative POSIX paths in `RepoFacts`, `DiagramIR`, `.drawio`, and `.drawio.svg` — never local or temporary directory paths.
 - **Offline tests:** All unit and integration tests must pass offline (`httptest` / local bare git repos).
 
+## Development Workflow
+
+All changes after `v0.1.0` follow an issue-first pull request process:
+
+1. Open or claim an issue describing the change.
+2. Branch from `main` using `<type>/<issue>-<slug>` (e.g., `feat/7-azapi-icons` or `fix/11-ci-lint`).
+3. Use Conventional Commits (`feat:`, `fix:`, `docs:`, `ci:`, `refactor:`, `test:`) so release changelogs stay accurate.
+4. Open a pull request referencing `Closes #<issue>`, wait for CI checks to pass, and squash-merge into `main`.
+
 ## Pull Request Checklist
 
 - [ ] `go mod tidy` produces no diff on `go.mod` / `go.sum`.
