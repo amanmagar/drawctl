@@ -1,0 +1,14 @@
+#!/bin/sh
+# Block direct pushes to protected default branches locally.
+# Enable via: git config core.hooksPath .githooks
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/master)
+      echo "ERROR: Direct pushes to main/master are forbidden. Push a feature branch (<type>/<issue>-<slug>) and open a Pull Request." >&2
+      exit 1
+      ;;
+  esac
+done
+
+exit 0

@@ -66,7 +66,7 @@ Explore real-world, multi-tab editable diagrams generated from major open-source
 - **[Commands & Config Reference](docs/commands.md)** — every command, flag, `drawctl.yaml` option, `DRAWCTL_*` env var, stream contract, and exit code
 - **[Showcase Examples](examples/README.md)** — real-world diagrams for AWS EKS, GCP GKE, Azure AVM VNet, Hugo, and `terraform-provider-azurerm`
 - **[Self-Architecture Diagram](docs/architecture.drawio.svg)** — `drawctl` diagramming itself ([`docs/architecture.drawio`](docs/architecture.drawio), [`docs/architecture.ir.json`](docs/architecture.ir.json)), verified in CI via `drawctl check --strict`
-- **[Specification](SPEC.md)** · **[Contributing](CONTRIBUTING.md)** · **[llms.txt](llms.txt)**
+- **[Specification](SPEC.md)** · **[Contributing](CONTRIBUTING.md)** · **[Agent Rules](AGENTS.md)** · **[Changelog](CHANGELOG.md)** · **[Security](SECURITY.md)** · **[llms.txt](llms.txt)**
 
 ## Installation & Build
 
